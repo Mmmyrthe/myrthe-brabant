@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://klikvoorwonen-aanbodapi.zig365.nl; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://klikvoorwonen-aanbodapi.zig365.nl https://*.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>if(location.protocol==="http:"&&location.hostname!=="localhost"){location.replace("https://"+location.host+location.pathname+location.search);}</script>
 <title>Huurhuis-tracker &middot; West-Brabant</title>
@@ -145,9 +145,10 @@
     </div>
     <div class="updated">
       <div class="lbl">Laatst bijgewerkt</div>
-      <div class="val" id="updated-val">03-12-2026 20:47</div>
+      <div class="val" id="updated-val">03-12-2026 20:55</div>
       <button type="button" class="ververs" id="ververs">&#x21bb; Aanbod verversen</button>
       <div class="ververs-status" id="ververs-status" aria-live="polite"></div>
+      <div class="ververs-status" id="scan-status" aria-live="polite"></div>
     </div>
   </header>
 
@@ -328,12 +329,34 @@ async function verversen(){
     tiles(); render();
     const nu = ams(new Date().toISOString());
     el("updated-val").textContent = nu.iso.split("-").reverse().join("-") + " " + nu.tijd;
-    st.textContent = `Klik voor Wonen ververst: ${nieuw} nieuw, ${weg} weg. Andere sites worden ’s ochtends en ’s avonds automatisch gecontroleerd.`;
+    st.textContent = `Klik voor Wonen ververst: ${nieuw} nieuw, ${weg} weg.` + (SCAN_URL ? "" : " Andere sites worden ’s ochtends en ’s avonds automatisch gecontroleerd.");
   }catch(e){
     st.textContent = "Verversen lukte nu niet (" + e.message + "). Probeer het over een paar minuten opnieuw.";
   }finally{ knop.disabled = false; }
 }
-el("ververs").addEventListener("click", verversen);
+// Volledige scan (alle sites) via een kleine tussenserver; de sleutel staat daar, niet in deze pagina.
+const SCAN_URL = ""; // wordt ingevuld zodra de Cloudflare-worker draait
+const hhmm = ms => new Intl.DateTimeFormat("nl-NL",{timeZone:"Europe/Amsterdam",hour:"2-digit",minute:"2-digit"}).format(new Date(ms));
+let herlaadGepland = false;
+function planHerladen(klaar){ if(herlaadGepland || !klaar) return; const ms = klaar - Date.now() + 60000;
+  if(ms > 0 && ms < 3600000){ herlaadGepland = true; setTimeout(()=>location.reload(), ms); } }
+function toonScan(s){ const st = el("scan-status"); if(!st) return;
+  if(s && s.bezig){ st.textContent = `Volledige scan van alle sites bezig, klaar rond ${hhmm(s.klaarRond)}. De pagina ververst dan vanzelf.`; planHerladen(s.klaarRond); } }
+async function volledigeScan(){
+  if(!SCAN_URL) return;
+  const st = el("scan-status");
+  try{
+    const r = await fetch(SCAN_URL, {method:"POST"}); const d = await r.json();
+    if(d.ok){ st.textContent = `Volledige scan van alle sites gestart, klaar rond ${hhmm(d.klaarRond)}. De pagina ververst dan vanzelf.`; planHerladen(d.klaarRond); }
+    else if(d.reden === "cooldown" || d.reden === "dagmax"){
+      st.textContent = d.bezig ? `Er loopt al een volledige scan, klaar rond ${hhmm(d.klaarRond)}.`
+        : (d.reden === "dagmax" ? "Vandaag zijn alle sites al vaak gescand; morgen kan het weer." : `Alle sites zijn net gescand (${hhmm(d.last)}). Een nieuwe volledige scan kan vanaf ${hhmm(d.volgendeMogelijk)}.`);
+      if(d.bezig) planHerladen(d.klaarRond);
+    } else st.textContent = "De volledige scan kon nu niet starten. Probeer het later opnieuw.";
+  }catch(e){ st.textContent = "De volledige scan kon nu niet starten. Probeer het later opnieuw."; }
+}
+if(SCAN_URL){ fetch(SCAN_URL).then(r=>r.json()).then(toonScan).catch(()=>{}); }
+el("ververs").addEventListener("click", ()=>{ verversen(); volledigeScan(); });
 </script>
 </body>
 </html>
