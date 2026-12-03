@@ -17,7 +17,7 @@ import json, statistics, sys, os, html
 
 MAX_HUUR = 1200
 MIN_SK = 3
-# "Aangeboden huizen" (tweede sectie): 3+ slaapkamers, huur tussen MAX_HUUR en MAX_BIJNA — apart getoond.
+# Alles tot MAX_BIJNA staat in één lijst "Aangeboden huizen" (geen splitsing op prijs, Myrthe 03-12-2026): 3+ slaapkamers, huur tussen MAX_HUUR en MAX_BIJNA — apart getoond.
 # Minder dan 3 slaapkamers wordt NOOIT getoond (Myrthe, 03-12-2026).
 MAX_BIJNA = 1400
 # Tijdelijke huur: korter dan 12 maanden niet tonen; 12+ maanden onderaan.
@@ -96,7 +96,7 @@ for w in listings:
         "kvw": is_kvw(w), "score": score(w),
         "firstSeen": first, "status": "nieuw" if i in new_ids else "actueel",
     })
-items.sort(key=lambda x: (not x["pin"], x["bijna"], x["tijdelijk"], -x["score"]))
+items.sort(key=lambda x: (not x["pin"], x["tijdelijk"], -x["score"]))
 
 newstate = {i: e for i, e in state.items() if e.get("rejected")}
 for it in items: newstate[it["id"]] = {"firstSeen": it["firstSeen"]}
