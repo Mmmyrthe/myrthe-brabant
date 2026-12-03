@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://klikvoorwonen-aanbodapi.zig365.nl; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>if(location.protocol==="http:"&&location.hostname!=="localhost"){location.replace("https://"+location.host+location.pathname+location.search);}</script>
 <title>Huurhuis-tracker &middot; West-Brabant</title>
@@ -45,6 +45,10 @@
   .updated .val{font-size:.9rem; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap}
   .ververs{display:inline-block; margin-top:8px; padding:6px 12px; border-radius:999px; background:#fff; color:var(--accent); font-size:.8rem; font-weight:700; text-decoration:none; white-space:nowrap}
   .ververs:hover{opacity:.9}
+  button.ververs{border:0; cursor:pointer; font-family:inherit}
+  button.ververs:disabled{opacity:.7; cursor:wait}
+  .ververs-status{font-size:.72rem; margin-top:6px; max-width:220px; margin-left:auto; color:rgba(255,255,255,.92)}
+  @media (max-width:640px){.ververs-status{margin-left:0}}
   .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.75rem; margin:1.5rem 0 1.25rem}
   .tile{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem}
   .tile b{display:block; font-size:1.45rem; font-weight:700; font-variant-numeric:tabular-nums lining-nums}
@@ -141,13 +145,14 @@
     </div>
     <div class="updated">
       <div class="lbl">Laatst bijgewerkt</div>
-      <div class="val">03-12-2026 20:37</div>
-      <a class="ververs" href="https://github.com/Mmmyrthe/myrthe-brabant/actions/workflows/verversen.yml" target="_blank" rel="noopener">&#x21bb; Aanbod verversen</a>
+      <div class="val" id="updated-val">03-12-2026 20:47</div>
+      <button type="button" class="ververs" id="ververs">&#x21bb; Aanbod verversen</button>
+      <div class="ververs-status" id="ververs-status" aria-live="polite"></div>
     </div>
   </header>
 
   <div class="tiles">
-    <div class="tile"><b>6</b><span>aangeboden huizen</span></div>
+    <div class="tile"><b id="t-nt">6</b><span>aangeboden huizen</span></div>
     <div class="tile"><b id="t-new">0</b><span>nieuw bij laatste scan</span></div>
     <div class="tile"><b id="t-top">&ndash;</b><span>hoogste score</span></div>
   </div>
@@ -198,12 +203,16 @@
 </div>
 
 <script>
-const DATA = [{"id": "etten-leur-4871la-164-leurse-dijk-b886fffc5af640952f246070f523cc21", "adres": "Leurse Dijk 164", "plaats": "Etten-Leur", "prijs": 1300, "sk": 4, "woon": 127, "soort": "eengezinswoning", "label": "A", "bouwjaar": "2015", "url": "https://ikwilhuren.nu/object/etten-leur-4871la-164-leurse-dijk-b886fffc5af640952f246070f523cc21/", "foto": "https://ikwilhuren.nu/media/51/51f62ef135e7b35ba8b13534a1bc3731/1200x630/leurse-dijk-170-etten-leur-5-kopie.jpg", "bronnen": ["MVGM / ikwilhuren"], "beschikbaar": "1 februari 2027", "deadline": "", "deadlineIso": "", "service": 0, "inkomen": "", "sociaal": false, "note": "vrije sector via MVGM; servicekosten € 0; borg alleen voor zelfstandigen (€ 2.600)", "pin": false, "bijna": false, "tijdelijk": false, "tijdelijkMnd": 0, "kvw": false, "score": 74, "firstSeen": "2026-12-03", "status": "actueel"}, {"id": "nieuwe-markt-roosendaal-02122108", "adres": "Nieuwe Markt (galerijflat)", "plaats": "Roosendaal", "prijs": 1000, "sk": 3, "woon": 133, "soort": "appartement", "label": "D", "bouwjaar": "1965", "url": "https://www.cswonen.nl/objecten/galerijflat/nieuwe-markt-roosendaal-02122108/", "foto": "https://www.cswonen.nl/app/uploads/pararius/53889490.1748257152-673-586x440.jpg", "bronnen": ["Stekkies", "CS Wonen"], "beschikbaar": "", "deadline": "", "deadlineIso": "", "service": 0, "inkomen": "", "sociaal": false, "note": "gestoffeerd; borg € 1.000; gecontroleerd bij CS Wonen op 03-12", "pin": false, "bijna": false, "tijdelijk": false, "tijdelijkMnd": 0, "kvw": false, "score": 58, "firstSeen": "2026-12-03", "status": "actueel"}, {"id": "huis-10864833-Nispensestraat-126", "adres": "Nispensestraat 126", "plaats": "Roosendaal", "prijs": 1399, "sk": 3, "woon": 120, "soort": "woning", "label": "–", "bouwjaar": "", "url": "https://www.heijblommakelaardij.nl/aanbod/woningaanbod/roosendaal/huur/huis-10864833-Nispensestraat-126/", "foto": "https://images.realworks.nl/servlets/images/media.objectmedia/301216243.webp?height=350&amp;width=500&amp;resize=5", "bronnen": ["Stekkies", "Heijblom Makelaardij"], "beschikbaar": "", "deadline": "", "deadlineIso": "", "service": 0, "inkomen": "", "sociaal": false, "note": "", "pin": false, "bijna": false, "tijdelijk": false, "tijdelijkMnd": 0, "kvw": false, "score": 54, "firstSeen": "2026-12-03", "status": "actueel"}, {"id": "breda-stationslaan-3d17", "adres": "Stationslaan 3 D17", "plaats": "Breda", "prijs": 1390, "sk": 3, "woon": 96, "soort": "woning", "label": "–", "bouwjaar": "", "url": "https://vbtverhuurmakelaars.nl/woning/breda-stationslaan-3d17", "foto": "https://vbtverhuurmakelaars.nl/images/249cb6-w300-s-fwj/stationslaan-3-d17", "bronnen": ["Stekkies", "Vbt verhuurmakelaars"], "beschikbaar": "1 januari 2027", "deadline": "", "deadlineIso": "", "service": 0, "inkomen": "", "sociaal": false, "note": "minimaal 12 maanden huren; nog beschikbaar bij vb&amp;t op 03-12", "pin": false, "bijna": false, "tijdelijk": false, "tijdelijkMnd": 0, "kvw": false, "score": 53, "firstSeen": "2026-12-03", "status": "actueel"}, {"id": "102580-toernooiveld-74-etten-leur", "adres": "Toernooiveld 74", "plaats": "Etten-Leur", "prijs": 933, "sk": 3, "woon": 0, "soort": "eengezinswoning", "label": "A", "bouwjaar": "", "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102580-toernooiveld-74-etten-leur", "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102580-6b0fd26b84587.jpg", "bronnen": ["Klik voor Wonen"], "beschikbaar": "21 december 2026", "deadline": "5 december 2026, 09:10", "deadlineIso": "2026-12-05", "service": 0, "inkomen": "inkomensgrens geldt (hangt af van huishouden)", "sociaal": true, "note": "via Alwel; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig", "pin": false, "bijna": false, "tijdelijk": false, "tijdelijkMnd": 0, "kvw": true, "score": 50, "firstSeen": "2026-12-03", "status": "actueel"}, {"id": "102579-desmijndijk-44-roosendaal", "adres": "Desmijndijk 44", "plaats": "Roosendaal", "prijs": 933, "sk": 3, "woon": 0, "soort": "eengezinswoning", "label": "A", "bouwjaar": "", "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102579-desmijndijk-44-roosendaal", "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102579-6b0ef498172e5.jpg", "bronnen": ["Klik voor Wonen"], "beschikbaar": "1 januari 2027", "deadline": "5 december 2026, 09:00", "deadlineIso": "2026-12-05", "service": 1, "inkomen": "inkomensgrens geldt (hangt af van huishouden)", "sociaal": true, "note": "via Alwel; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig", "pin": false, "bijna": false, "tijdelijk": false, "tijdelijkMnd": 0, "kvw": true, "score": 50, "firstSeen": "2026-12-03", "status": "actueel"}];
+let DATA = [{"id": "etten-leur-4871la-164-leurse-dijk-b886fffc5af640952f246070f523cc21", "adres": "Leurse Dijk 164", "plaats": "Etten-Leur", "prijs": 1300, "sk": 4, "woon": 127, "soort": "eengezinswoning", "label": "A", "bouwjaar": "2015", "url": "https://ikwilhuren.nu/object/etten-leur-4871la-164-leurse-dijk-b886fffc5af640952f246070f523cc21/", "foto": "https://ikwilhuren.nu/media/51/51f62ef135e7b35ba8b13534a1bc3731/1200x630/leurse-dijk-170-etten-leur-5-kopie.jpg", "bronnen": ["MVGM / ikwilhuren"], "beschikbaar": "1 februari 2027", "deadline": "", "deadlineIso": "", "service": 0, "inkomen": "", "sociaal": false, "note": "vrije sector via MVGM; servicekosten € 0; borg alleen voor zelfstandigen (€ 2.600)", "pin": false, "bijna": false, "tijdelijk": false, "tijdelijkMnd": 0, "kvw": false, "score": 74, "firstSeen": "2026-12-03", "status": "actueel"}, {"id": "nieuwe-markt-roosendaal-02122108", "adres": "Nieuwe Markt (galerijflat)", "plaats": "Roosendaal", "prijs": 1000, "sk": 3, "woon": 133, "soort": "appartement", "label": "D", "bouwjaar": "1965", "url": "https://www.cswonen.nl/objecten/galerijflat/nieuwe-markt-roosendaal-02122108/", "foto": "https://www.cswonen.nl/app/uploads/pararius/53889490.1748257152-673-586x440.jpg", "bronnen": ["Stekkies", "CS Wonen"], "beschikbaar": "", "deadline": "", "deadlineIso": "", "service": 0, "inkomen": "", "sociaal": false, "note": "gestoffeerd; borg € 1.000; gecontroleerd bij CS Wonen op 03-12", "pin": false, "bijna": false, "tijdelijk": false, "tijdelijkMnd": 0, "kvw": false, "score": 58, "firstSeen": "2026-12-03", "status": "actueel"}, {"id": "huis-10864833-Nispensestraat-126", "adres": "Nispensestraat 126", "plaats": "Roosendaal", "prijs": 1399, "sk": 3, "woon": 120, "soort": "woning", "label": "–", "bouwjaar": "", "url": "https://www.heijblommakelaardij.nl/aanbod/woningaanbod/roosendaal/huur/huis-10864833-Nispensestraat-126/", "foto": "https://images.realworks.nl/servlets/images/media.objectmedia/301216243.webp?height=350&amp;width=500&amp;resize=5", "bronnen": ["Stekkies", "Heijblom Makelaardij"], "beschikbaar": "", "deadline": "", "deadlineIso": "", "service": 0, "inkomen": "", "sociaal": false, "note": "", "pin": false, "bijna": false, "tijdelijk": false, "tijdelijkMnd": 0, "kvw": false, "score": 54, "firstSeen": "2026-12-03", "status": "actueel"}, {"id": "breda-stationslaan-3d17", "adres": "Stationslaan 3 D17", "plaats": "Breda", "prijs": 1390, "sk": 3, "woon": 96, "soort": "woning", "label": "–", "bouwjaar": "", "url": "https://vbtverhuurmakelaars.nl/woning/breda-stationslaan-3d17", "foto": "https://vbtverhuurmakelaars.nl/images/249cb6-w300-s-fwj/stationslaan-3-d17", "bronnen": ["Stekkies", "Vbt verhuurmakelaars"], "beschikbaar": "1 januari 2027", "deadline": "", "deadlineIso": "", "service": 0, "inkomen": "", "sociaal": false, "note": "minimaal 12 maanden huren; nog beschikbaar bij vb&amp;t op 03-12", "pin": false, "bijna": false, "tijdelijk": false, "tijdelijkMnd": 0, "kvw": false, "score": 53, "firstSeen": "2026-12-03", "status": "actueel"}, {"id": "102580-toernooiveld-74-etten-leur", "adres": "Toernooiveld 74", "plaats": "Etten-Leur", "prijs": 933, "sk": 3, "woon": 0, "soort": "eengezinswoning", "label": "A", "bouwjaar": "", "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102580-toernooiveld-74-etten-leur", "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102580-6b0fd26b84587.jpg", "bronnen": ["Klik voor Wonen"], "beschikbaar": "21 december 2026", "deadline": "5 december 2026, 09:10", "deadlineIso": "2026-12-05", "service": 0, "inkomen": "inkomensgrens geldt (hangt af van huishouden)", "sociaal": true, "note": "via Alwel; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig", "pin": false, "bijna": false, "tijdelijk": false, "tijdelijkMnd": 0, "kvw": true, "score": 50, "firstSeen": "2026-12-03", "status": "actueel"}, {"id": "102579-desmijndijk-44-roosendaal", "adres": "Desmijndijk 44", "plaats": "Roosendaal", "prijs": 933, "sk": 3, "woon": 0, "soort": "eengezinswoning", "label": "A", "bouwjaar": "", "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102579-desmijndijk-44-roosendaal", "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102579-6b0ef498172e5.jpg", "bronnen": ["Klik voor Wonen"], "beschikbaar": "1 januari 2027", "deadline": "5 december 2026, 09:00", "deadlineIso": "2026-12-05", "service": 1, "inkomen": "inkomensgrens geldt (hangt af van huishouden)", "sociaal": true, "note": "via Alwel; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig", "pin": false, "bijna": false, "tijdelijk": false, "tijdelijkMnd": 0, "kvw": true, "score": 50, "firstSeen": "2026-12-03", "status": "actueel"}];
 const nf = new Intl.NumberFormat("nl-NL");
 const el = id => document.getElementById(id);
 const isNew = x => x.status === "nieuw";
-el("t-new").textContent = DATA.filter(isNew).length;
-el("t-top").textContent = DATA.length ? Math.max(...DATA.map(x=>x.score)) : "–";
+function tiles(){
+  el("t-nt").textContent = DATA.length;
+  el("t-new").textContent = DATA.filter(isNew).length;
+  el("t-top").textContent = DATA.length ? Math.max(...DATA.map(x=>x.score)) : "–";
+}
+tiles();
 function labelBadge(l){
   if(!l || l==="–") return "";
   const cls = l.startsWith("A") ? "b-eA" : l==="B" ? "b-eB" : l==="C" ? "b-eC" : l==="D" ? "b-eD" : l==="E" ? "b-eE" : "b-eFG";
@@ -259,6 +268,72 @@ function render(){
 }
 ["q","f-sort"].forEach(id => el(id).addEventListener("input", render));
 render();
+
+// Knop "Aanbod verversen": haalt Klik voor Wonen live op in de browser van de bezoeker.
+// Geen account of sleutel nodig. Andere bronnen ververst de automatische scan (ochtend en avond).
+const KVW_API = "https://klikvoorwonen-aanbodapi.zig365.nl/api/v1/actueel-aanbod?limit=200&locale=nl_NL&page=";
+const PLAATSEN = ["Roosendaal","Etten-Leur","Breda","Oudenbosch","Zevenbergen"];
+const MND = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+const escH = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function ams(iso){ if(!iso) return null; const d = new Date(iso); if(isNaN(d)) return null;
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d).map(x=>[x.type,x.value]));
+  return {iso:`${p.year}-${p.month}-${p.day}`, txt:`${+p.day} ${MND[+p.month-1]} ${p.year}`, tijd:`${p.hour}:${p.minute}`}; }
+function labelPts(l){ if(!l||l==="–") return 4; if(l.startsWith("A")) return 8; return ({B:6,C:4,D:2,E:1})[l]||0; }
+function scoreOf(w){ let s = 35 - 15;
+  s += Math.max(0, Math.min(15, Math.round((1750 - w.prijs)/1000*15)));
+  s += w.sk<=3 ? 0 : w.sk===4 ? 5 : 8;
+  s += w.woon>=120 ? 10 : w.woon>=100 ? 7 : w.woon>=85 ? 4 : 1;
+  s += labelPts(w.label); s += w.buiten ? 4 : 0;
+  if(w.bIso >= "2026-12-15" && w.bIso <= "2027-02-28") s += 5;
+  return Math.max(0, Math.min(100, s)); }
+function isSenior(x){ if((x.minimumAge||0) >= 50) return true;
+  const t = [(x.dwellingType||{}).localizedName, ...(x.doelgroepen||[]).flatMap(g=>[g.code,g.localizedNaam])].join(" ").toLowerCase();
+  return ["senior","ouderen","55+","65+","50+","60+"].some(k => t.includes(k)); }
+function kvwItem(x, oud){
+  const av = ams(x.availableFromDate), cl = ams(x.closingDate);
+  const note = ["via " + ((x.corporation||{}).name || "corporatie")];
+  if(x.minimumHouseholdSize) note.push("huishouden van minimaal " + x.minimumHouseholdSize + " personen");
+  if((x.model||{}).code === "lotingmodel") note.push("loting");
+  note.push("inschrijving bij Klik voor Wonen nodig");
+  const w = { id:x.urlKey, adres:escH([x.street, x.houseNumber, x.houseNumberAddition].filter(Boolean).join(" ")),
+    plaats:escH(x.city.name), prijs:Math.round(x.netRent), sk:x.sleepingRoom.amountOfRooms, woon:Math.round(x.areaDwelling||0),
+    soort:escH(((x.dwellingType||{}).localizedName||"woning").toLowerCase()),
+    label:escH(((x.energyLabel||{}).localizedNaam||"").replace("Energielabel ","")) || "–", bouwjaar:escH(x.constructionYear||""),
+    url:"https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/" + encodeURIComponent(x.urlKey),
+    foto:(x.pictures&&x.pictures[0]) ? "https://www.klikvoorwonen.nl" + escH(x.pictures[0].uri) : "",
+    bronnen:["Klik voor Wonen"], beschikbaar: av ? av.txt : escH(x.availableFrom||""), bIso: av ? av.iso : "",
+    deadline: cl ? `${cl.txt}, ${cl.tijd}` : "", deadlineIso: cl ? cl.iso : "", service:Math.round(x.serviceCosts||0),
+    inkomen:"inkomensgrens geldt (hangt af van huishouden)", sociaal:true, note:escH(note.join("; ")),
+    buiten: x.tuin===1 ? "tuin" : x.balcony===1 ? "balkon" : "",
+    pin: oud ? oud.pin : false, bijna:false, tijdelijk:false, tijdelijkMnd:0, kvw:true,
+    firstSeen: oud ? oud.firstSeen : new Date().toISOString().slice(0,10), status: oud ? oud.status : "nieuw" };
+  w.score = scoreOf(w); return w; }
+async function verversen(){
+  const knop = el("ververs"), st = el("ververs-status");
+  knop.disabled = true; st.textContent = "Bezig met ophalen bij Klik voor Wonen…";
+  try{
+    let rows = [], page = 0, count = 1;
+    do { const r = await fetch(KVW_API + page, {headers:{Accept:"application/json"}});
+         if(!r.ok) throw new Error("status " + r.status);
+         const d = await r.json(); rows = rows.concat(d.data || []); count = (d._metadata||{}).page_count || 1; page++;
+    } while(page < count && page < 10);
+    if(!rows.length) throw new Error("leeg antwoord");
+    const oud = Object.fromEntries(DATA.filter(x=>x.kvw).map(x=>[x.id, x]));
+    const live = rows.filter(x => x.rentBuy==="Huur" && (x.model||{}).code!=="woningruil"
+      && ((x.sleepingRoom||{}).amountOfRooms||0) >= 3 && (x.netRent||99999) <= 1750
+      && (x.dwellingType||{}).categorie==="woning" && PLAATSEN.includes((x.city||{}).name) && !isSenior(x) && x.urlKey);
+    const nieuw = live.filter(x => !oud[x.urlKey]).length;
+    const weg = Object.keys(oud).filter(id => !live.some(x => x.urlKey===id)).length;
+    DATA = DATA.filter(x => !x.kvw).concat(live.map(x => kvwItem(x, oud[x.urlKey])));
+    tiles(); render();
+    const nu = ams(new Date().toISOString());
+    el("updated-val").textContent = nu.iso.split("-").reverse().join("-") + " " + nu.tijd;
+    st.textContent = `Klik voor Wonen ververst: ${nieuw} nieuw, ${weg} weg. Andere sites worden ’s ochtends en ’s avonds automatisch gecontroleerd.`;
+  }catch(e){
+    st.textContent = "Verversen lukte nu niet (" + e.message + "). Probeer het over een paar minuten opnieuw.";
+  }finally{ knop.disabled = false; }
+}
+el("ververs").addEventListener("click", verversen);
 </script>
 </body>
 </html>

@@ -1,6 +1,8 @@
 name: Aanbod verversen
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "13 9,12,15,21 * * *"
 permissions:
   contents: write
 concurrency:
