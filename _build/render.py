@@ -33,6 +33,8 @@ def rd(p, default):
     except FileNotFoundError: return default
 
 listings = rd("listings.json", [])
+# Sites die oplichting zijn: woningen met zo'n url of bron worden nooit getoond
+BLACKLIST = [s.lower() for s in rd("blacklist.json", [])]
 state = rd("state.json", {})
 def fid(url): return url.rstrip("/").split("/")[-1] or url
 def esc(v): return html.escape(str(v), quote=True) if v not in (None, "") else ""
@@ -59,6 +61,9 @@ items, seen, new_ids, skipped = [], set(), [], []
 for w in listings:
     miss = [k for k in ("url", "adres", "plaats", "prijs", "sk") if w.get(k) in (None, "")]
     if miss: skipped.append((w.get("adres") or "?", miss)); continue
+    tekst = (w["url"] + " " + " ".join(w.get("bronnen") or []) + " " + (w.get("note") or "")).lower()
+    if any(b in tekst for b in BLACKLIST):
+        skipped.append((w["adres"], ["oplichting-site"])); continue
     if w["sk"] < MIN_SK or w["prijs"] > MAX_HUUR:
         skipped.append((w["adres"], ["buiten criteria"])); continue
     i = fid(w["url"])
