@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script>if(location.protocol==="http:"&&location.hostname!=="localhost"){location.replace("https://"+location.host+location.pathname+location.search);}</script>
+<title>Huurhuis-tracker &middot; West-Brabant</title>
+<style>
+  :root{
+    --bg:#fff6f3; --card:#ffffff; --ink:#3a2027; --muted:#8a6b70; --line:#f3dcd8;
+    --accent:#c23b6a; --accent-soft:#fde3ea; --gold:#d9822b; --new:#c23b6a; --fries:#e5678c; --fries-dk:#f0956a; --rood:#f6c35b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{font-size:16px}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.45; padding:2rem 1rem 4rem;
+    font-feature-settings:"kern" 1,"liga" 1; text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:960px; margin:0 auto}
+  header{margin-bottom:1.75rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--fries),var(--fries-dk)); color:#fff; border-radius:16px;
+    padding:1.4rem 1.5rem; border-bottom:5px solid var(--rood); box-shadow:0 6px 18px rgba(194,59,106,.20)}
+  .kop{display:flex; gap:1.1rem; align-items:center}
+  .hart{width:68px; height:68px; flex-shrink:0; filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+  header .sub{color:rgba(255,255,255,.86)} header .sub strong{color:#fff}
+  header .eyebrow{color:#fff3d6}
+  header .updated{background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.28); color:#fff}
+  header .updated .lbl{color:rgba(255,255,255,.75)}
+  .eyebrow{
+    font-size:.72rem; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--accent); font-weight:600; margin-bottom:.5rem;
+  }
+  h1{font-size:1.65rem; font-weight:700; letter-spacing:-.01em}
+  .sub{color:var(--muted); margin-top:.35rem; max-width:60ch}
+  .updated{
+    flex-shrink:0; text-align:right; background:var(--card); border:1px solid var(--line);
+    border-radius:10px; padding:.55rem .8rem; line-height:1.3;
+  }
+  .updated .lbl{font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  .updated .val{font-size:.9rem; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.75rem; margin:1.5rem 0 1.25rem}
+  .tile{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem}
+  .tile b{display:block; font-size:1.45rem; font-weight:700; font-variant-numeric:tabular-nums lining-nums}
+  .tile span{font-size:.78rem; color:var(--muted)}
+  .controls{display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:1.25rem; align-items:center}
+  select,input[type=search]{
+    font:inherit; font-size:.88rem; padding:.45rem .7rem; border:1px solid var(--line);
+    border-radius:8px; background:var(--card); color:var(--ink);
+  }
+  input[type=search]{flex:1; min-width:170px}
+  .count{font-size:.82rem; color:var(--muted); margin-left:auto}
+  .actions{display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:0 0 1.25rem}
+  .btn{
+    display:inline-flex; align-items:center; gap:.4rem; font:inherit; font-size:.88rem; font-weight:600;
+    padding:.55rem .95rem; border-radius:8px; text-decoration:none; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-primary{background:var(--accent); color:#fff}
+  .btn-primary:hover{background:var(--fries-dk)}
+  .btn-ghost{background:var(--card); color:var(--ink); border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent)}
+  .actions .hint{font-size:.78rem; color:var(--muted)}
+  h2.sectie{font-size:1.15rem; font-weight:700; margin:1.6rem 0 .8rem; letter-spacing:-.01em}
+  h2.sectie .sectie-sub{font-size:.78rem; font-weight:500; color:var(--muted); letter-spacing:0; margin-left:.4rem}
+  .leeg{color:var(--muted); font-size:.85rem; background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:.9rem 1.15rem}
+  .list{display:flex; flex-direction:column; gap:.9rem}
+  .huis{
+    background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden;
+  }
+  .foto{display:block; width:100%; height:190px; object-fit:cover; background:#fbe9e4}
+  .huis.nofoto .foto{display:none}
+  .row{padding:1rem 1.15rem; display:grid; grid-template-columns:3.2rem 1fr auto; gap:1rem; align-items:center}
+  .scorebox{
+    width:3.2rem; height:3.2rem; border-radius:10px; background:var(--accent-soft);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .scorebox b{font-size:1.15rem; color:var(--accent); font-variant-numeric:tabular-nums}
+  .scorebox span{font-size:.55rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+  .huis h2{font-size:1.02rem; font-weight:600}
+  .huis h2 a{color:inherit; text-decoration:none}
+  .huis h2 a:hover{color:var(--accent); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px}
+  .plaats{color:var(--muted); font-size:.85rem}
+  .specs{display:flex; flex-wrap:wrap; gap:.35rem .9rem; margin-top:.45rem; font-size:.82rem}
+  .specs span{white-space:nowrap; font-variant-numeric:tabular-nums}
+  .extra{font-size:.78rem; color:var(--muted); margin-top:.3rem; display:flex; flex-wrap:wrap; gap:.2rem .9rem}
+  .extra b{color:var(--ink); font-weight:600}
+  .specs .dim{color:var(--muted)}
+  .prijs{text-align:right}
+  .prijs b{font-size:1.05rem; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .prijs .kk{display:block; font-size:.72rem; color:var(--muted)}
+  .badges{display:flex; gap:.35rem; justify-content:flex-end; margin-top:.4rem; flex-wrap:wrap}
+  .badge{font-size:.66rem; letter-spacing:.07em; text-transform:uppercase; font-weight:600;
+    padding:.15rem .45rem; border-radius:99px}
+  .b-new{background:#fde3ea; color:var(--new)}
+  .b-trein{background:#fff1d6; color:#9a6512}
+  .b-plaats{background:#fbe1f0; color:#a0306a}
+  .b-label{background:#fdeee6; color:#9a4a2a}
+  .b-tuin{background:#fbf3e2; color:var(--gold)}
+  .b-eA{background:#dff0e2; color:#1c6b3a}
+  .b-eB{background:#e7f0d8; color:#4a7020}
+  .b-eC{background:#f7f0d2; color:#7d6a12}
+  .b-eD{background:#fbe8cd; color:#8f5a14}
+  .b-eE{background:#fadfc9; color:#9c4a10}
+  .b-eFG{background:#f8d9d2; color:#a03421}
+  .badge[title]{cursor:help}
+  .bron{font-size:.72rem; color:#a08488; margin-top:.1rem}
+  .uitleg{margin-top:1.5rem; background:var(--card); border:1px solid var(--line); border-radius:12px}
+  .uitleg summary{padding:.85rem 1.15rem; cursor:pointer; font-weight:600; font-size:.9rem; list-style:none}
+  .uitleg summary::before{content:"\2139\FE0E"; margin-right:.5rem; color:var(--accent)}
+  .uitleg[open] summary{border-bottom:1px solid var(--line)}
+  .uitleg .body{padding:1rem 1.15rem; font-size:.85rem; color:var(--ink)}
+  .uitleg .body p{margin-bottom:.6rem; max-width:70ch}
+  .uitleg .body p:last-child{margin-bottom:0}
+  .uitleg .body .badge{margin-right:.3rem}
+  footer{margin-top:2rem; font-size:.78rem; color:var(--muted); max-width:70ch}
+  footer p+p{margin-top:.5rem}
+  @media (max-width:640px){
+    .row{grid-template-columns:2.7rem 1fr}
+    .prijs{grid-column:2; text-align:left}
+    .badges{justify-content:flex-start}
+    .updated{text-align:left}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kop">
+    <svg class="hart" viewBox="0 0 283.5 283.5" aria-hidden="true"><path d="M98.7,54.5c-26.7,2.3-38.1,25.5-42.6,37.9-9.1,24.5-10.1,49.9-2.9,73.3,7,22.8,21.4,42.7,41.8,57.7,26.6,8.8,55.1,7.3,80.6-4.2,26-11.8,47.6-32.2,56.3-59.1,5.1-15.9,4.7-31.2-4.1-42.3-10.8-13.5-25.5-18-40.9-10.1h0c-6.5,3.3-11.1,8.7-16.4,14.9-3.1,3.6-6.3,7.4-10.2,11-4.1,3.8-9.1,5.6-14.3,5.1-5.3-.5-10.4-3.5-13.6-8.1-5.9-8.2-3-17.2-.8-24.5,2.7-8.5,5.7-18.1.6-32.2-2.5-7-14.2-21.1-33.4-19.4Z" fill="#fff"/><path d="M101.8,54.4c17.3,0,27.9,12.9,30.3,19.6,5.1,14.1,2.1,23.7-.6,32.2-2.3,7.2-5.1,16.2.8,24.5,3.2,4.5,8.3,7.5,13.6,8.1.6,0,1.1,0,1.7,0,4.6,0,9-1.8,12.6-5.2,3.8-3.6,7.1-7.4,10.2-11,5.3-6.2,9.9-11.6,16.4-14.9,5.1-2.6,10.2-3.9,15-3.9,9.7,0,18.7,5,25.9,14,8.9,11.1,9.3,26.4,4.1,42.3-8.7,26.9-30.3,47.4-56.3,59.1-14.5,6.6-30,9.9-45.6,9.9s-23.5-1.9-34.9-5.6c-20.4-15-34.8-34.9-41.8-57.7-7.2-23.4-6.2-48.8,2.9-73.3,4.6-12.3,16-35.6,42.6-37.9,1.1,0,2.1-.1,3.1-.1M101.8,40.2c-1.4,0-2.9,0-4.3.2-24.8,2.1-44.2,18.9-54.7,47.1-10.2,27.5-11.3,56-3.2,82.4,7.9,25.7,24.1,48.2,46.9,65l1.8,1.3,2.1.7c12.8,4.2,26,6.4,39.4,6.4s35.1-3.7,51.5-11.1c15-6.8,28.1-15.8,39-26.9,11.7-12,20.1-25.7,25-40.8,7-21.7,4.7-41.4-6.5-55.5-9.9-12.5-23.1-19.3-36.9-19.3-7.2,0-14.4,1.8-21.5,5.4-9,4.6-15,11.6-20.7,18.3-3,3.5-5.8,6.8-9.1,9.9-.7.6-1.7,1.4-2.9,1.4s-.2,0-.3,0c-1.2-.1-2.7-1-3.5-2.2-1.5-2.1-.9-5.3,1.2-12,3-9.5,7.1-22.6.4-41.2-4-11.2-19.4-29-43.6-29h0Z" fill="#fff"/></svg>
+    <div>
+      <div class="eyebrow">Huurhuis zoeken &middot; vanaf januari 2027</div>
+      <h1>Huurhuis-tracker &mdash; West-Brabant</h1>
+      <p class="sub"><strong>Plaatsen:</strong> Zevenbergen, Oudenbosch, Etten-Leur, Roosendaal en Breda (omgeving telt ook mee). <strong>Eisen:</strong> huis of appartement, minimaal 3&nbsp;slaapkamers, kale huur tot &euro;&nbsp;1.200 per maand. <strong>Pluspunt:</strong> een station in het dorp of de stad.</p>
+    </div>
+    </div>
+    <div class="updated">
+      <div class="lbl">Laatst bijgewerkt</div>
+      <div class="val">03-12-2026</div>
+    </div>
+  </header>
+
+  <div class="tiles">
+    <div class="tile"><b>0</b><span>huurwoningen actueel</span></div>
+    <div class="tile"><b id="t-new">0</b><span>nieuw bij laatste scan</span></div>
+    <div class="tile"><b id="t-trein">0</b><span>met station in de plaats</span></div>
+    <div class="tile"><b id="t-top">&ndash;</b><span>hoogste score</span></div>
+    <div class="tile"><b>&euro;&nbsp;0</b><span>mediane huur p/mnd</span></div>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen" target="_blank" rel="noopener">Klik voor Wonen &rarr;</a>
+    <a class="btn btn-primary" href="https://www.funda.nl/zoeken/huur?selected_area=%5B%22breda%22%2C%22etten-leur%22%2C%22roosendaal%22%2C%22oudenbosch%22%2C%22zevenbergen%22%5D&price=%220-1200%22&bedrooms=%223-%22&sort=%22date_down%22" target="_blank" rel="noopener">Funda huur &rarr;</a>
+    <a class="btn btn-ghost" href="https://www.pararius.nl/huurwoningen/breda/0-1200/3-slaapkamers" target="_blank" rel="noopener">Pararius Breda</a>
+    <a class="btn btn-ghost" href="https://www.pararius.nl/huurwoningen/roosendaal/0-1200/3-slaapkamers" target="_blank" rel="noopener">Pararius Roosendaal</a>
+    <a class="btn btn-ghost" href="https://www.huurwoningen.nl/in/etten-leur/" target="_blank" rel="noopener">Huurwoningen.nl</a>
+    <a class="btn btn-ghost" href="https://www.vesteda.com/nl/huurwoningen-breda" target="_blank" rel="noopener">Vesteda</a>
+    <a class="btn btn-ghost" href="https://www.stekkies.com/nl/huren/vrije-sector-woningen/breda/" target="_blank" rel="noopener">Stekkies</a>
+    <a class="btn btn-ghost" href="https://www.marktplaats.nl/q/huurwoning+breda/" target="_blank" rel="noopener">Marktplaats</a>
+    <span class="hint">De tracker ververst elke ochtend automatisch; deze knoppen tonen het aanbod van dit moment.</span>
+  </div>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Zoek op adres, straat of plaats&hellip;">
+    <select id="f-sort">
+      <option value="score">Sorteer: score</option>
+      <option value="prijs">Huur (laag &rarr; hoog)</option>
+      <option value="deadline">Reageren v&oacute;&oacute;r (eerst)</option>
+      <option value="nieuw">Nieuwste eerst</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <h2 class="sectie">Huur <span class="sectie-sub">tot &euro; 1.200 p/mnd &middot; min. 3 slaapkamers</span></h2>
+  <div class="list" id="list"></div>
+
+  <details class="uitleg">
+    <summary>Wat betekenen de score en de labels?</summary>
+    <div class="body">
+      <p><strong>Score (0&ndash;100):</strong> hoe goed de woning bij je wensen past. Telt mee: een van je vijf voorkeursplaatsen (+10), een station in de plaats (+8), lagere huur, meer slaapkamers, woonoppervlak, energielabel, tuin of balkon, en beschikbaar rond januari (+5). Boven de 75 is een sterke match.</p>
+      <p><span class="badge b-new">Nieuw</span> vandaag voor het eerst gevonden &middot; <span class="badge b-trein">Station</span> treinstation in de plaats &middot; <span class="badge b-plaats">Voorkeursplaats</span> Zevenbergen, Oudenbosch, Etten-Leur, Roosendaal of Breda &middot; <span class="badge b-label">Sociale huur</span> via een corporatie: inschrijving en inkomensgrens gelden.</p>
+      <p><strong>Reageren v&oacute;&oacute;r:</strong> bij Klik voor Wonen en corporaties kun je maar een paar dagen reageren. Kijk daarom elke dag even.</p>
+    </div>
+  </details>
+
+  <footer>
+    <p><strong>Bronnen:</strong> Klik voor Wonen (corporaties in West-Brabant, o.a. Alwel, WonenBreburg, Woonkwartier), Funda, Pararius, Huurwoningen.nl, Vesteda, Stekkies en Marktplaats. Foto&rsquo;s komen rechtstreeks van de bron.</p>
+    <p><strong>Let op bij Marktplaats en particulieren:</strong> betaal nooit borg of huur v&oacute;&oacute;r je de woning zelf hebt bekeken en een contract hebt gezien.</p>
+  </footer>
+</div>
+
+<script>
+const DATA = [];
+const nf = new Intl.NumberFormat("nl-NL");
+const el = id => document.getElementById(id);
+const isNew = x => x.status === "nieuw";
+el("t-new").textContent = DATA.filter(isNew).length;
+el("t-trein").textContent = DATA.filter(x=>x.station).length;
+el("t-top").textContent = DATA.length ? Math.max(...DATA.map(x=>x.score)) : "–";
+function labelBadge(l){
+  if(!l || l==="–") return "";
+  const cls = l.startsWith("A") ? "b-eA" : l==="B" ? "b-eB" : l==="C" ? "b-eC" : l==="D" ? "b-eD" : l==="E" ? "b-eE" : "b-eFG";
+  return `<span class="badge ${cls}" title="Energielabel ${l}">Energielabel ${l}</span>`;
+}
+function card(x){
+  const foto = x.foto ? `<img class="foto" src="${x.foto}" loading="lazy" alt="Foto ${x.adres}" referrerpolicy="no-referrer" onerror="this.closest('.huis').classList.add('nofoto')">` : "";
+  const extra = [
+    x.beschikbaar ? `<span>Beschikbaar: <b>${x.beschikbaar}</b></span>` : "",
+    x.deadline ? `<span>Reageren v&oacute;&oacute;r: <b>${x.deadline}</b></span>` : "",
+    x.service ? `<span>Servicekosten: <b>&euro;&nbsp;${nf.format(x.service)}</b></span>` : "",
+    x.inkomen ? `<span>Inkomenseis: <b>${x.inkomen}</b></span>` : "",
+  ].join("");
+  return `<article class="huis${x.foto ? '' : ' nofoto'}">
+    ${foto}
+    <div class="row">
+      <div class="scorebox" title="Matchscore 0–100 — zie de uitleg onderaan"><b>${x.score}</b><span>score</span></div>
+      <div>
+        <h2><a href="${x.url}" target="_blank" rel="noopener">${x.adres}</a></h2>
+        <div class="plaats">${x.plaats} &middot; ${x.soort}${x.bouwjaar ? " &middot; bouwjaar " + x.bouwjaar : ""}</div>
+        ${x.bronnen.length ? `<div class="bron">Bron: ${x.bronnen.join(" &middot; ")}</div>` : ""}
+        <div class="specs">
+          ${x.woon ? `<span>${x.woon}&nbsp;m&sup2; wonen</span>` : ""}
+          <span>${x.sk}&nbsp;slaapkamers</span>
+          <span class="dim">${x.note}</span>
+        </div>
+        ${extra ? `<div class="extra">${extra}</div>` : ""}
+      </div>
+      <div class="prijs">
+        <b>&euro;&nbsp;${nf.format(x.prijs)}</b><span class="kk">kale huur per maand</span>
+        <div class="badges">
+          ${isNew(x) ? '<span class="badge b-new">Nieuw</span>' : ""}
+          ${x.pin ? '<span class="badge b-new">Favoriet</span>' : ""}
+          ${x.voorkeur ? '<span class="badge b-plaats">Voorkeursplaats</span>' : ""}
+          ${x.station ? '<span class="badge b-trein">Station</span>' : ""}
+          ${x.sociaal ? '<span class="badge b-label">Sociale huur</span>' : ""}
+          ${labelBadge(x.label)}
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+function render(){
+  const q = el("q").value.toLowerCase(), sort = el("f-sort").value;
+  let rows = DATA.filter(x => !q || (x.adres+" "+x.plaats).toLowerCase().includes(q));
+  rows.sort((a,b)=> (b.pin?1:0)-(a.pin?1:0) ||
+    (sort==="prijs" ? a.prijs-b.prijs :
+     sort==="deadline" ? ((a.deadlineIso||"9999").localeCompare(b.deadlineIso||"9999")) :
+     sort==="nieuw" ? (b.firstSeen.localeCompare(a.firstSeen) || b.score-a.score) : b.score-a.score));
+  el("count").textContent = rows.length + " van " + DATA.length;
+  el("list").innerHTML = rows.length ? rows.map(card).join("")
+    : '<div class="leeg">Nog geen huurwoningen gevonden die aan de eisen voldoen' + (q ? " (met dit zoekfilter)" : "") + ' &mdash; de scan zoekt elke ochtend opnieuw.</div>';
+}
+["q","f-sort"].forEach(id => el(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>
