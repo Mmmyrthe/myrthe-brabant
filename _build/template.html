@@ -73,7 +73,7 @@
   }
   .foto{display:block; width:100%; height:190px; object-fit:cover; background:#fbe9e4}
   .huis.nofoto .foto{display:none}
-  .row{padding:1rem 1.15rem; display:grid; grid-template-columns:3.2rem 1fr auto; gap:1rem; align-items:center}
+  .row{padding:1rem 1.15rem; display:grid; grid-template-columns:3.2rem minmax(0,1fr) minmax(10.5rem,auto); gap:1rem; align-items:center}
   .scorebox{
     width:3.2rem; height:3.2rem; border-radius:10px; background:var(--accent-soft);
     display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -144,11 +144,12 @@
   </header>
 
   <div class="tiles">
-    <div class="tile"><b>__N__</b><span>huurwoningen actueel</span></div>
+    <div class="tile"><b>__N__</b><span>passen binnen de eisen</span></div>
+    <div class="tile"><b>__NB__</b><span>bijna passend</span></div>
     <div class="tile"><b id="t-new">0</b><span>nieuw bij laatste scan</span></div>
     <div class="tile"><b id="t-trein">0</b><span>met station in de plaats</span></div>
     <div class="tile"><b id="t-top">&ndash;</b><span>hoogste score</span></div>
-    <div class="tile"><b>&euro;&nbsp;__MED__</b><span>mediane huur p/mnd</span></div>
+    <div class="tile"><b>&euro;&nbsp;__MED__</b><span>mediane huur p/mnd (alles)</span></div>
   </div>
 
   <div class="actions">
@@ -176,11 +177,14 @@
 
   <h2 class="sectie">Huur <span class="sectie-sub">tot &euro; 1.200 p/mnd &middot; min. 3 slaapkamers</span></h2>
   <div class="list" id="list"></div>
+  <h2 class="sectie">Bijna passend <span class="sectie-sub">tot &euro; 1.400 p/mnd &oacute;f 2 slaapkamers &middot; net buiten de eisen</span></h2>
+  <div class="list" id="list-bijna"></div>
 
   <details class="uitleg">
     <summary>Wat betekenen de score en de labels?</summary>
     <div class="body">
       <p><strong>Score (0&ndash;100):</strong> hoe goed de woning bij je wensen past. Telt mee: een van je vijf voorkeursplaatsen (+10), een station in de plaats (+8), lagere huur, meer slaapkamers, woonoppervlak, energielabel, tuin of balkon, en beschikbaar rond januari (+5). Boven de 75 is een sterke match.</p>
+      <p><strong>Bijna passend:</strong> woningen tot &euro;&nbsp;1.400 of met 2 slaapkamers. Bij Klik voor Wonen is de getoonde huur vaak inclusief servicekosten, dus de kale huur kan wel onder &euro;&nbsp;1.200 liggen. <span class="badge b-tuin">Mogelijk verhuurd</span> betekent dat de verzamelsite denkt dat de woning al weg is: check de advertentie.</p>
       <p><span class="badge b-new">Nieuw</span> vandaag voor het eerst gevonden &middot; <span class="badge b-trein">Station</span> treinstation in de plaats &middot; <span class="badge b-plaats">Voorkeursplaats</span> Zevenbergen, Oudenbosch, Etten-Leur, Roosendaal of Breda &middot; <span class="badge b-label">Sociale huur</span> via een corporatie: inschrijving en inkomensgrens gelden.</p>
       <p><strong>Reageren v&oacute;&oacute;r:</strong> bij Klik voor Wonen en corporaties kun je maar een paar dagen reageren. Kijk daarom elke dag even.</p>
     </div>
@@ -229,13 +233,16 @@ function card(x){
         ${extra ? `<div class="extra">${extra}</div>` : ""}
       </div>
       <div class="prijs">
-        <b>&euro;&nbsp;${nf.format(x.prijs)}</b><span class="kk">kale huur per maand</span>
+        <b>&euro;&nbsp;${nf.format(x.prijs)}</b><span class="kk">huur per maand</span>
         <div class="badges">
           ${isNew(x) ? '<span class="badge b-new">Nieuw</span>' : ""}
           ${x.pin ? '<span class="badge b-new">Favoriet</span>' : ""}
           ${x.voorkeur ? '<span class="badge b-plaats">Voorkeursplaats</span>' : ""}
           ${x.station ? '<span class="badge b-trein">Station</span>' : ""}
           ${x.sociaal ? '<span class="badge b-label">Sociale huur</span>' : ""}
+          ${x.verhuurd ? '<span class="badge b-tuin" title="Stekkies meldt: waarschijnlijk al verhuurd. Check de advertentie.">Mogelijk verhuurd</span>' : ""}
+          ${x.bijna && x.prijs > 1200 ? '<span class="badge b-tuin">Boven &euro;1.200</span>' : ""}
+          ${x.bijna && x.sk < 3 ? '<span class="badge b-tuin">2 slaapkamers</span>' : ""}
           ${labelBadge(x.label)}
         </div>
       </div>
@@ -250,8 +257,11 @@ function render(){
      sort==="deadline" ? ((a.deadlineIso||"9999").localeCompare(b.deadlineIso||"9999")) :
      sort==="nieuw" ? (b.firstSeen.localeCompare(a.firstSeen) || b.score-a.score) : b.score-a.score));
   el("count").textContent = rows.length + " van " + DATA.length;
-  el("list").innerHTML = rows.length ? rows.map(card).join("")
-    : '<div class="leeg">Nog geen huurwoningen gevonden die aan de eisen voldoen' + (q ? " (met dit zoekfilter)" : "") + ' &mdash; de scan zoekt elke ochtend opnieuw.</div>';
+  const goed = rows.filter(x => !x.bijna), bijna = rows.filter(x => x.bijna);
+  el("list").innerHTML = goed.length ? goed.map(card).join("")
+    : '<div class="leeg">Nog geen huurwoningen gevonden die precies aan de eisen voldoen' + (q ? " (met dit zoekfilter)" : "") + '.</div>';
+  el("list-bijna").innerHTML = bijna.length ? bijna.map(card).join("")
+    : '<div class="leeg">Geen woningen net buiten de eisen.</div>';
 }
 ["q","f-sort"].forEach(id => el(id).addEventListener("input", render));
 render();

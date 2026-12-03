@@ -16,6 +16,9 @@ import json, statistics, sys, os, html
 
 MAX_HUUR = 1200
 MIN_SK = 3
+# "Bijna passend": tot MAX_BIJNA of met 2 slaapkamers — apart getoond
+MAX_BIJNA = 1400
+MIN_SK_BIJNA = 2
 VOORKEUR = {"zevenbergen", "oudenbosch", "etten-leur", "roosendaal", "breda"}
 STATIONS = {"breda", "prinsenbeek", "etten-leur", "roosendaal", "oudenbosch",
             "zevenbergen", "lage zwaluwe", "bergen op zoom", "dordrecht"}
@@ -64,7 +67,7 @@ for w in listings:
     tekst = (w["url"] + " " + " ".join(w.get("bronnen") or []) + " " + (w.get("note") or "")).lower()
     if any(b in tekst for b in BLACKLIST):
         skipped.append((w["adres"], ["oplichting-site"])); continue
-    if w["sk"] < MIN_SK or w["prijs"] > MAX_HUUR:
+    if w["sk"] < MIN_SK_BIJNA or w["prijs"] > MAX_BIJNA:
         skipped.append((w["adres"], ["buiten criteria"])); continue
     i = fid(w["url"])
     if i in seen: continue
@@ -82,19 +85,21 @@ for w in listings:
         "deadlineIso": esc(w.get("deadline_iso")), "service": w.get("service") or 0,
         "inkomen": esc(w.get("inkomen")), "sociaal": bool(w.get("sociaal")),
         "note": esc(w.get("note") or w.get("buiten")), "pin": bool(w.get("pin")),
+        "bijna": w["sk"] < MIN_SK or w["prijs"] > MAX_HUUR, "verhuurd": bool(w.get("verhuurd")),
         "voorkeur": voorkeur, "station": station, "score": score(w, voorkeur, station),
         "firstSeen": first, "status": "nieuw" if i in new_ids else "actueel",
     })
-items.sort(key=lambda x: (not x["pin"], -x["score"]))
+items.sort(key=lambda x: (not x["pin"], x["bijna"], -x["score"]))
 
 newstate = {i: e for i, e in state.items() if e.get("rejected")}
 for it in items: newstate[it["id"]] = {"firstSeen": it["firstSeen"]}
 json.dump(newstate, open(os.path.join(HERE, "state.json"), "w"), ensure_ascii=False, indent=1)
 
+binnen = [x for x in items if not x["bijna"]]
 med = int(statistics.median([x["prijs"] for x in items])) if items else 0
 data_js = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
 out = (open(os.path.join(HERE, "template.html")).read()
-       .replace("__N__", str(len(items))).replace("__UPDATED__", UPDATED)
+       .replace("__N__", str(len(binnen))).replace("__NB__", str(len(items) - len(binnen))).replace("__UPDATED__", UPDATED)
        .replace("__MED__", format(med, ",").replace(",", ".")).replace("__DATA__", data_js))
 open(os.path.join(ROOT, "index.html"), "w").write(out)
 print("Gerenderd: %d huurwoningen, %s" % (len(items), "%d nieuw" % len(new_ids) if new_ids else "geen nieuwe"))
