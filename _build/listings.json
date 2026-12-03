@@ -24,7 +24,8 @@
   "tijdelijk": false,
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
-  "note": "via Alwel; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig"
+  "note": "via Alwel; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig",
+  "gecontroleerd": "2026-12-03"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102579-desmijndijk-44-roosendaal",
@@ -51,7 +52,8 @@
   "tijdelijk": false,
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
-  "note": "via Alwel; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig"
+  "note": "via Alwel; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig",
+  "gecontroleerd": "2026-12-03"
  },
  {
   "url": "https://www.cswonen.nl/objecten/galerijflat/nieuwe-markt-roosendaal-02122108/",
@@ -76,7 +78,9 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "note": "gestoffeerd; borg € 1.000; gecontroleerd bij CS Wonen op 03-12"
+  "note": "gestoffeerd; borg € 1.000; gecontroleerd bij CS Wonen op 03-12",
+  "gecontroleerd": "2026-12-03",
+  "status": "beschikbaar"
  },
  {
   "url": "https://vbtverhuurmakelaars.nl/woning/breda-stationslaan-3d17",
@@ -101,7 +105,9 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "note": "minimaal 12 maanden huren; nog beschikbaar bij vb&t op 03-12"
+  "note": "minimaal 12 maanden huren; nog beschikbaar bij vb&t op 03-12",
+  "gecontroleerd": "2026-12-03",
+  "status": "beschikbaar"
  },
  {
   "url": "https://www.heijblommakelaardij.nl/aanbod/woningaanbod/roosendaal/huur/huis-10864833-Nispensestraat-126/",
@@ -126,7 +132,9 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "note": ""
+  "note": "",
+  "gecontroleerd": "2026-12-03",
+  "status": "beschikbaar"
  },
  {
   "url": "https://ikwilhuren.nu/object/etten-leur-4871la-164-leurse-dijk-b886fffc5af640952f246070f523cc21/",
@@ -152,7 +160,9 @@
   "buiten": "tuin",
   "tijdelijk": false,
   "tijdelijk_maanden": null,
-  "note": "vrije sector via MVGM; servicekosten € 0; borg alleen voor zelfstandigen (€ 2.600)"
+  "note": "vrije sector via MVGM; servicekosten € 0; borg alleen voor zelfstandigen (€ 2.600)",
+  "gecontroleerd": "2026-12-03",
+  "status": "beschikbaar"
  },
  {
   "url": "https://www.funda.nl/detail/huur/breda/huis-klompenmakerstraat-10/80069631/",
@@ -181,6 +191,8 @@
   "tijdelijk": false,
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
-  "note": "via PCW Housing; gestoffeerd; onbepaalde tijd; huur excl. nutsvoorzieningen"
+  "note": "via PCW Housing; gestoffeerd; onbepaalde tijd; huur excl. nutsvoorzieningen",
+  "gecontroleerd": "2026-12-03",
+  "status": "beschikbaar"
  }
 ]

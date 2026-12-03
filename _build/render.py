@@ -52,6 +52,15 @@ def label_pts(l):
     if l.startswith("A"): return 8
     return {"B":6,"C":4,"D":2,"E":1}.get(l, 0)
 
+CONTROLE_DAGEN = 3  # zonder controle bij de aanbieder in de laatste 3 dagen: niet tonen
+def _recent(iso):
+    from datetime import date
+    try:
+        ref = date.fromisoformat(SCAN_DATE) if len(SCAN_DATE) == 10 else date.today()
+        return 0 <= (ref - date.fromisoformat(iso[:10])).days <= CONTROLE_DAGEN
+    except Exception:
+        return False
+
 def is_kvw(w):
     return any("klik voor wonen" in (b or "").lower() for b in (w.get("bronnen") or [])) or "klikvoorwonen" in w["url"]
 
@@ -83,6 +92,12 @@ for w in listings:
         skipped.append((w["adres"], ["seniorenwoning"])); continue
     if any(v in alltxt for v in VERBODEN):
         skipped.append((w["adres"], ["antikraak/ad hoc"])); continue
+    # Alleen woningen die recent bij de echte aanbieder zijn gecontroleerd (Myrthe, 03-12-2026).
+    if any(v in alltxt for v in ("onder optie", "verhuurd onder voorbehoud", "niet meer beschikbaar")) or (w.get("status") or "").lower() not in ("", "beschikbaar", "te huur"):
+        skipped.append((w["adres"], ["onder optie of verhuurd"])); continue
+    gc = w.get("gecontroleerd") or ""
+    if not gc or not _recent(gc):
+        skipped.append((w["adres"], ["niet recent gecontroleerd bij de aanbieder (%s)" % (gc or "nooit")])); continue
     tijdelijk = bool(w.get("tijdelijk"))
     if tijdelijk and (w.get("tijdelijk_maanden") or 0) < 12:
         skipped.append((w["adres"], ["tijdelijk korter dan 1 jaar of duur onbekend"])); continue
@@ -101,7 +116,7 @@ for w in listings:
         "inkomen": esc(w.get("inkomen")), "sociaal": bool(w.get("sociaal")),
         "note": esc(w.get("note") or w.get("buiten")), "pin": bool(w.get("pin")),
         "bijna": w["sk"] < MIN_SK or w["prijs"] > MAX_HUUR, "tijdelijk": tijdelijk, "tijdelijkMnd": w.get("tijdelijk_maanden") or 0,
-        "kvw": is_kvw(w), "score": score(w),
+        "kvw": is_kvw(w), "score": score(w), "gecontroleerd": esc(w.get("gecontroleerd") or ""),
         "firstSeen": first, "status": "nieuw" if i in new_ids else "actueel",
     })
 items.sort(key=lambda x: (not x["pin"], x["tijdelijk"], -x["score"]))

@@ -227,6 +227,7 @@ function card(x){
     x.deadline ? `<span>Reageren v&oacute;&oacute;r: <b>${x.deadline}</b></span>` : "",
     x.service ? `<span>Servicekosten: <b>&euro;&nbsp;${nf.format(x.service)}</b></span>` : "",
     x.inkomen ? `<span>Inkomenseis: <b>${x.inkomen}</b></span>` : "",
+    x.gecontroleerd ? `<span>Gecontroleerd bij aanbieder: <b>${x.gecontroleerd.split("-").reverse().join("-")}</b></span>` : "",
   ].join("");
   return `<article class="huis${x.foto ? '' : ' nofoto'}">
     ${foto}
@@ -307,7 +308,7 @@ function kvwItem(x, oud){
     deadline: cl ? `${cl.txt}, ${cl.tijd}` : "", deadlineIso: cl ? cl.iso : "", service:Math.round(x.serviceCosts||0),
     inkomen:"inkomensgrens geldt (hangt af van huishouden)", sociaal:true, note:escH(note.join("; ")),
     buiten: x.tuin===1 ? "tuin" : x.balcony===1 ? "balkon" : "",
-    pin: oud ? oud.pin : false, bijna:false, tijdelijk:false, tijdelijkMnd:0, kvw:true,
+    gecontroleerd: new Date().toISOString().slice(0,10), pin: oud ? oud.pin : false, bijna:false, tijdelijk:false, tijdelijkMnd:0, kvw:true,
     firstSeen: oud ? oud.firstSeen : new Date().toISOString().slice(0,10), status: oud ? oud.status : "nieuw" };
   w.score = scoreOf(w); return w; }
 async function verversen(){

@@ -72,7 +72,7 @@ def main():
             "inkomen": "inkomensgrens geldt (hangt af van huishouden)", "sociaal": True,
             "buiten": "tuin" if x.get("tuin") == 1 else ("balkon" if x.get("balcony") == 1 else ""),
             "tijdelijk": False, "tijdelijk_maanden": None, "min_leeftijd": x.get("minimumAge"),
-            "note": "; ".join(note),
+            "note": "; ".join(note), "gecontroleerd": datetime.now(TZ).date().isoformat(),
         }
     lp, sp = os.path.join(HERE, "listings.json"), os.path.join(HERE, "state.json")
     listings, state = json.load(open(lp)), json.load(open(sp))
