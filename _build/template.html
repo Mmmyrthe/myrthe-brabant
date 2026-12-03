@@ -157,7 +157,7 @@
     <a class="btn btn-ghost" href="https://www.huurwoningen.nl/in/etten-leur/" target="_blank" rel="noopener">Huurwoningen.nl</a>
     <a class="btn btn-ghost" href="https://www.vesteda.com/nl/huurwoningen-breda" target="_blank" rel="noopener">Vesteda</a>
     <a class="btn btn-ghost" href="https://www.stekkies.com/nl/huren/vrije-sector-woningen/breda/" target="_blank" rel="noopener">Stekkies</a>
-    <a class="btn btn-ghost" href="https://www.marktplaats.nl/q/huurwoning+breda/" target="_blank" rel="noopener">Marktplaats</a>
+    <a class="btn btn-ghost" href="https://www.marktplaats.nl/l/huizen-en-kamers/huizen-te-huur/#f:25,26|PriceCentsTo:140000|sortBy:SORT_INDEX|sortOrder:DECREASING|postcode:4871|distanceMeters:25000" target="_blank" rel="noopener">Marktplaats</a>
     <span class="hint">De tracker ververst elke ochtend automatisch; deze knoppen tonen het aanbod van dit moment.</span>
   </div>
 
@@ -180,10 +180,10 @@
   <details class="uitleg">
     <summary>Wat betekenen de score en de labels?</summary>
     <div class="body">
-      <p><strong>Score (0&ndash;100):</strong> hoe goed de woning bij je wensen past. Iedere woning start op 35 punten. Erbij komt: lagere huur (tot +15), meer dan 3 slaapkamers (+5 of +8), woonoppervlak (+1 tot +10), energielabel (A +8, B +6, C +4, D +2), tuin of balkon (+4) en beschikbaar tussen half december en eind februari (+5).</p>
+      <p><strong>Score (0&ndash;100):</strong> hoe goed de woning bij je wensen past. Iedere woning start op 35 punten. Erbij komt: lagere huur (tot +15), meer dan 3 slaapkamers (+5 of +8), woonoppervlak (+1 tot +10), energielabel (A +8, B +6, C +4, D +2), tuin of balkon (+4) en beschikbaar tussen half december en eind februari (+5). Woningen van Klik voor Wonen krijgen &minus;15, omdat die meestal per direct beschikbaar zijn.</p>
       <p><strong>Aangeboden huizen (&euro;&nbsp;1.200&ndash;1.400):</strong> woningen met minimaal 3 slaapkamers en een huur tussen &euro;&nbsp;1.200 en &euro;&nbsp;1.400. </p>
       <p><strong>Tijdelijke huur</strong> (contract van minimaal 1 jaar) staat onderaan de lijst. Korter dan 1 jaar, antikraak en ad-hoc-verhuur worden niet getoond.</p>
-      <p><span class="badge b-new">Nieuw</span> vandaag voor het eerst gevonden &middot; <span class="badge b-label">Sociale huur</span> via een corporatie: inschrijving en inkomensgrens gelden.</p>
+      <p><span class="badge b-new">Nieuw</span> vandaag voor het eerst gevonden &middot; <span class="badge b-plaats">Klik voor Wonen</span> sociale huur via een corporatie: inschrijving en inkomensgrens gelden, vaak per direct beschikbaar &middot; <span class="badge b-label">Sociale huur</span> via een andere corporatie.</p>
       <p><strong>Reageren v&oacute;&oacute;r:</strong> bij Klik voor Wonen en corporaties kun je maar een paar dagen reageren. Kijk daarom elke dag even.</p>
     </div>
   </details>
@@ -233,7 +233,8 @@ function card(x){
         <div class="badges">
           ${isNew(x) ? '<span class="badge b-new">Nieuw</span>' : ""}
           ${x.pin ? '<span class="badge b-new">Favoriet</span>' : ""}
-          ${x.sociaal ? '<span class="badge b-label">Sociale huur</span>' : ""}
+          ${x.kvw ? '<span class="badge b-plaats">Klik voor Wonen</span>' : ""}
+          ${x.sociaal && !x.kvw ? '<span class="badge b-label">Sociale huur</span>' : ""}
           ${x.tijdelijk ? `<span class="badge b-tuin">Tijdelijk${x.tijdelijkMnd ? " " + x.tijdelijkMnd + " mnd" : ""}</span>` : ""}
           ${labelBadge(x.label)}
         </div>

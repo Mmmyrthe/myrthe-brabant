@@ -48,8 +48,12 @@ def label_pts(l):
     if l.startswith("A"): return 8
     return {"B":6,"C":4,"D":2,"E":1}.get(l, 0)
 
+def is_kvw(w):
+    return any("klik voor wonen" in (b or "").lower() for b in (w.get("bronnen") or [])) or "klikvoorwonen" in w["url"]
+
 def score(w):
     s = 35
+    if is_kvw(w): s -= 15   # Klik voor Wonen: vaak per direct, zij zoekt vanaf januari
     s += max(0, min(15, round((MAX_HUUR - w["prijs"]) / 400 * 10)))   # goedkoper = beter
     sk = w["sk"]; s += 0 if sk <= 3 else 5 if sk == 4 else 8
     woon = w.get("woon") or 0; s += 10 if woon >= 120 else 7 if woon >= 100 else 4 if woon >= 85 else 1
@@ -89,7 +93,7 @@ for w in listings:
         "inkomen": esc(w.get("inkomen")), "sociaal": bool(w.get("sociaal")),
         "note": esc(w.get("note") or w.get("buiten")), "pin": bool(w.get("pin")),
         "bijna": w["sk"] < MIN_SK or w["prijs"] > MAX_HUUR, "tijdelijk": tijdelijk, "tijdelijkMnd": w.get("tijdelijk_maanden") or 0,
-        "score": score(w),
+        "kvw": is_kvw(w), "score": score(w),
         "firstSeen": first, "status": "nieuw" if i in new_ids else "actueel",
     })
 items.sort(key=lambda x: (not x["pin"], x["bijna"], x["tijdelijk"], -x["score"]))

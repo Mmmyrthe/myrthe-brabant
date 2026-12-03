@@ -203,5 +203,31 @@
   "sociaal": false,
   "buiten": "",
   "note": ""
+ },
+ {
+  "url": "https://ikwilhuren.nu/object/etten-leur-4871la-164-leurse-dijk-b886fffc5af640952f246070f523cc21/",
+  "adres": "Leurse Dijk 164",
+  "plaats": "Etten-Leur",
+  "prijs": 1300,
+  "sk": 4,
+  "woon": 127,
+  "soort": "eengezinswoning",
+  "label": "A",
+  "bouwjaar": "2015",
+  "foto": "https://ikwilhuren.nu/media/51/51f62ef135e7b35ba8b13534a1bc3731/1200x630/leurse-dijk-170-etten-leur-5-kopie.jpg",
+  "bronnen": [
+   "MVGM / ikwilhuren"
+  ],
+  "beschikbaar": "1 februari 2027",
+  "beschikbaar_iso": "2027-02-01",
+  "deadline": "",
+  "deadline_iso": "",
+  "service": 0,
+  "inkomen": "",
+  "sociaal": false,
+  "buiten": "tuin",
+  "tijdelijk": false,
+  "tijdelijk_maanden": null,
+  "note": "vrije sector via MVGM; servicekosten € 0; borg alleen voor zelfstandigen (€ 2.600)"
  }
 ]
