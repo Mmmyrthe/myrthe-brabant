@@ -153,5 +153,34 @@
   "tijdelijk": false,
   "tijdelijk_maanden": null,
   "note": "vrije sector via MVGM; servicekosten € 0; borg alleen voor zelfstandigen (€ 2.600)"
+ },
+ {
+  "url": "https://www.funda.nl/detail/huur/breda/huis-klompenmakerstraat-10/80069631/",
+  "adres": "Klompenmakerstraat 10",
+  "plaats": "Breda",
+  "prijs": 1700,
+  "sk": 4,
+  "woon": 120,
+  "soort": "eengezinswoning (tussenwoning)",
+  "label": "B",
+  "bouwjaar": "1975",
+  "foto": "https://cloud.funda.nl/valentina_media/238/691/246.jpg?options=width=1080",
+  "bronnen": [
+   "Funda",
+   "Pararius",
+   "PCW Housing"
+  ],
+  "beschikbaar": "per direct",
+  "beschikbaar_iso": "",
+  "deadline": "",
+  "deadline_iso": "",
+  "service": 0,
+  "inkomen": "",
+  "sociaal": false,
+  "buiten": "achtertuin 48 m²",
+  "tijdelijk": false,
+  "tijdelijk_maanden": null,
+  "min_leeftijd": null,
+  "note": "via PCW Housing; gestoffeerd; onbepaalde tijd; huur excl. nutsvoorzieningen"
  }
 ]
