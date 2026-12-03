@@ -23,6 +23,7 @@
   "buiten": "tuin",
   "tijdelijk": false,
   "tijdelijk_maanden": null,
+  "min_leeftijd": null,
   "note": "via Alwel; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig"
  },
  {
@@ -43,12 +44,13 @@
   "beschikbaar_iso": "2027-01-01",
   "deadline": "5 december 2026, 09:00",
   "deadline_iso": "2026-12-05",
-  "service": 1.15,
+  "service": 1,
   "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
   "sociaal": true,
   "buiten": "tuin",
   "tijdelijk": false,
   "tijdelijk_maanden": null,
+  "min_leeftijd": null,
   "note": "via Alwel; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig"
  },
  {

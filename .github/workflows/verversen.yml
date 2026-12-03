@@ -1,0 +1,29 @@
+name: Aanbod verversen
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: verversen
+  cancel-in-progress: false
+jobs:
+  verversen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Klik voor Wonen ophalen
+        run: python3 _build/refresh_kvw.py
+      - name: Pagina bouwen
+        run: |
+          python3 _build/render.py "$(TZ=Europe/Amsterdam date +%F)" "$(TZ=Europe/Amsterdam date +'%d-%m-%Y %H:%M')"
+      - name: Opslaan
+        run: |
+          git config user.name "Aanbod verversen"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Aanbod ververst $(TZ=Europe/Amsterdam date +'%d-%m-%Y %H:%M')" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
