@@ -17,14 +17,12 @@ import json, statistics, sys, os, html
 
 MAX_HUUR = 1200
 MIN_SK = 3
-# "Bijna passend": 3+ slaapkamers, huur tussen MAX_HUUR en MAX_BIJNA — apart getoond.
+# "Aangeboden huizen" (tweede sectie): 3+ slaapkamers, huur tussen MAX_HUUR en MAX_BIJNA — apart getoond.
 # Minder dan 3 slaapkamers wordt NOOIT getoond (Myrthe, 03-12-2026).
 MAX_BIJNA = 1400
 # Tijdelijke huur: korter dan 12 maanden niet tonen; 12+ maanden onderaan.
 # Antikraak en ad-hoc-verhuur nooit tonen.
 VERBODEN = ("antikraak", "anti-kraak", "anti kraak", "ad hoc", "ad-hoc", "adhoc")
-STATIONS = {"breda", "prinsenbeek", "etten-leur", "roosendaal", "oudenbosch",
-            "zevenbergen", "lage zwaluwe", "bergen op zoom", "dordrecht"}
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -50,14 +48,13 @@ def label_pts(l):
     if l.startswith("A"): return 8
     return {"B":6,"C":4,"D":2,"E":1}.get(l, 0)
 
-def score(w, station):
+def score(w):
     s = 35
     s += max(0, min(15, round((MAX_HUUR - w["prijs"]) / 400 * 10)))   # goedkoper = beter
     sk = w["sk"]; s += 0 if sk <= 3 else 5 if sk == 4 else 8
     woon = w.get("woon") or 0; s += 10 if woon >= 120 else 7 if woon >= 100 else 4 if woon >= 85 else 1
     s += label_pts(w.get("label"))
     s += 4 if w.get("buiten") else 0
-    s += 8 if station else 0
     b = w.get("beschikbaar_iso") or ""
     if "2026-12-15" <= b <= "2027-02-28": s += 5
     return max(0, min(100, s))
@@ -82,8 +79,6 @@ for w in listings:
     seen.add(i)
     first = state.get(i, {}).get("firstSeen")
     if first is None: first = SCAN_DATE; new_ids.append(i)
-    pl = w["plaats"].lower()
-    station = pl in STATIONS
     items.append({
         "id": i, "adres": esc(w["adres"]), "plaats": esc(w["plaats"]), "prijs": w["prijs"],
         "sk": w["sk"], "woon": w.get("woon") or 0, "soort": esc(w.get("soort") or "woning"),
@@ -94,7 +89,7 @@ for w in listings:
         "inkomen": esc(w.get("inkomen")), "sociaal": bool(w.get("sociaal")),
         "note": esc(w.get("note") or w.get("buiten")), "pin": bool(w.get("pin")),
         "bijna": w["sk"] < MIN_SK or w["prijs"] > MAX_HUUR, "tijdelijk": tijdelijk, "tijdelijkMnd": w.get("tijdelijk_maanden") or 0,
-        "station": station, "score": score(w, station),
+        "score": score(w),
         "firstSeen": first, "status": "nieuw" if i in new_ids else "actueel",
     })
 items.sort(key=lambda x: (not x["pin"], x["bijna"], x["tijdelijk"], -x["score"]))
@@ -104,11 +99,10 @@ for it in items: newstate[it["id"]] = {"firstSeen": it["firstSeen"]}
 json.dump(newstate, open(os.path.join(HERE, "state.json"), "w"), ensure_ascii=False, indent=1)
 
 binnen = [x for x in items if not x["bijna"]]
-med = int(statistics.median([x["prijs"] for x in items])) if items else 0
 data_js = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
 out = (open(os.path.join(HERE, "template.html")).read()
-       .replace("__N__", str(len(binnen))).replace("__NB__", str(len(items) - len(binnen))).replace("__UPDATED__", UPDATED)
-       .replace("__MED__", format(med, ",").replace(",", ".")).replace("__DATA__", data_js))
+       .replace("__NT__", str(len(items))).replace("__UPDATED__", UPDATED)
+       .replace("__DATA__", data_js))
 open(os.path.join(ROOT, "index.html"), "w").write(out)
 print("Gerenderd: %d huurwoningen, %s" % (len(items), "%d nieuw" % len(new_ids) if new_ids else "geen nieuwe"))
 for a, m in skipped: print("  OVERGESLAGEN (%s): %s" % (", ".join(m), a))

@@ -7,4 +7,4 @@ Criteria (per 03-12-2026):
 - Beschikbaar rond januari 2027 (+5). Eerder of later beschikbaar mag ook.
 
 ## Scans
-(nog geen scans)
+- 03-12-2026 20:15 (handmatig): Klik voor Wonen direct uit hun eigen aanbod gehaald. 8 verlopen KvW-woningen (via Stekkies) verwijderd, 5 actuele toegevoegd. CS Wonen en vb&t gecontroleerd: nog beschikbaar. Heijblom niet te controleren.
