@@ -15,11 +15,11 @@ Elk object in listings.json:
 """
 import json, statistics, sys, os, html
 
-MAX_HUUR = 1200
+MAX_HUUR = 1750  # maximum huur (Myrthe, 03-12-2026)
 MIN_SK = 3
 # Alles tot MAX_BIJNA staat in één lijst "Aangeboden huizen" (geen splitsing op prijs, Myrthe 03-12-2026): 3+ slaapkamers, huur tussen MAX_HUUR en MAX_BIJNA — apart getoond.
 # Minder dan 3 slaapkamers wordt NOOIT getoond (Myrthe, 03-12-2026).
-MAX_BIJNA = 1400
+MAX_BIJNA = 1750
 # Tijdelijke huur: korter dan 12 maanden niet tonen; 12+ maanden onderaan.
 # Antikraak en ad-hoc-verhuur nooit tonen.
 # Alleen deze plaatsen (Myrthe, 03-12-2026). Omliggende dorpen niet.
@@ -56,7 +56,7 @@ def is_kvw(w):
 def score(w):
     s = 35
     if is_kvw(w): s -= 15   # Klik voor Wonen: vaak per direct, zij zoekt vanaf januari
-    s += max(0, min(15, round((MAX_HUUR - w["prijs"]) / 400 * 10)))   # goedkoper = beter
+    s += max(0, min(15, round((MAX_HUUR - w["prijs"]) / 1000 * 15)))   # goedkoper = beter
     sk = w["sk"]; s += 0 if sk <= 3 else 5 if sk == 4 else 8
     woon = w.get("woon") or 0; s += 10 if woon >= 120 else 7 if woon >= 100 else 4 if woon >= 85 else 1
     s += label_pts(w.get("label"))
