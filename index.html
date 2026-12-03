@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://klikvoorwonen-aanbodapi.zig365.nl https://*.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://klikvoorwonen-aanbodapi.zig365.nl https://*.workers.dev https://*.cloudfunctions.net https://*.run.app; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>if(location.protocol==="http:"&&location.hostname!=="localhost"){location.replace("https://"+location.host+location.pathname+location.search);}</script>
 <title>Huurhuis-tracker &middot; West-Brabant</title>
@@ -145,7 +145,7 @@
     </div>
     <div class="updated">
       <div class="lbl">Laatst bijgewerkt</div>
-      <div class="val" id="updated-val">03-12-2026 20:55</div>
+      <div class="val" id="updated-val">03-12-2026 21:01</div>
       <button type="button" class="ververs" id="ververs">&#x21bb; Aanbod verversen</button>
       <div class="ververs-status" id="ververs-status" aria-live="polite"></div>
       <div class="ververs-status" id="scan-status" aria-live="polite"></div>
@@ -335,7 +335,7 @@ async function verversen(){
   }finally{ knop.disabled = false; }
 }
 // Volledige scan (alle sites) via een kleine tussenserver; de sleutel staat daar, niet in deze pagina.
-const SCAN_URL = ""; // wordt ingevuld zodra de Cloudflare-worker draait
+const SCAN_URL = ""; // wordt ingevuld zodra de Firebase-functie draait
 const hhmm = ms => new Intl.DateTimeFormat("nl-NL",{timeZone:"Europe/Amsterdam",hour:"2-digit",minute:"2-digit"}).format(new Date(ms));
 let herlaadGepland = false;
 function planHerladen(klaar){ if(herlaadGepland || !klaar) return; const ms = klaar - Date.now() + 60000;
