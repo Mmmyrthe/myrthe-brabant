@@ -335,7 +335,7 @@ async function verversen(){
   }finally{ knop.disabled = false; }
 }
 // Volledige scan (alle sites) via een kleine tussenserver; de sleutel staat daar, niet in deze pagina.
-const SCAN_URL = ""; // wordt ingevuld zodra de Firebase-functie draait
+const SCAN_URL = "https://europe-west1-fereale-4e.cloudfunctions.net/huurscan";
 const hhmm = ms => new Intl.DateTimeFormat("nl-NL",{timeZone:"Europe/Amsterdam",hour:"2-digit",minute:"2-digit"}).format(new Date(ms));
 let herlaadGepland = false;
 function planHerladen(klaar){ if(herlaadGepland || !klaar) return; const ms = klaar - Date.now() + 60000;
