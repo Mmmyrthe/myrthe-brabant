@@ -22,6 +22,8 @@ MIN_SK = 3
 MAX_BIJNA = 1400
 # Tijdelijke huur: korter dan 12 maanden niet tonen; 12+ maanden onderaan.
 # Antikraak en ad-hoc-verhuur nooit tonen.
+# Alleen deze plaatsen (Myrthe, 03-12-2026). Omliggende dorpen niet.
+PLAATSEN = {"breda", "roosendaal", "etten-leur", "oudenbosch", "zevenbergen"}
 VERBODEN = ("antikraak", "anti-kraak", "anti kraak", "ad hoc", "ad-hoc", "adhoc")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -70,6 +72,8 @@ for w in listings:
     tekst = (w["url"] + " " + " ".join(w.get("bronnen") or []) + " " + (w.get("note") or "")).lower()
     if any(b in tekst for b in BLACKLIST):
         skipped.append((w["adres"], ["oplichting-site"])); continue
+    if w["plaats"].strip().lower().replace("etten leur", "etten-leur") not in PLAATSEN:
+        skipped.append((w["adres"], ["buiten zoekgebied: " + w["plaats"]])); continue
     if w["sk"] < MIN_SK or w["prijs"] > MAX_BIJNA:
         skipped.append((w["adres"], ["buiten criteria"])); continue
     alltxt = (tekst + " " + (w.get("soort") or "") + " " + w["adres"]).lower()

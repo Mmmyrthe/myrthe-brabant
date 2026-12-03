@@ -35,6 +35,18 @@
   "firstSeen": "2026-12-03",
   "rejected": "niet meer in aanbod Klik voor Wonen (03-12)"
  },
+ "102507-arnoutlaan-17-hoeven": {
+  "firstSeen": "2026-12-03",
+  "rejected": "buiten zoekgebied (Hoeven)"
+ },
+ "102587-hendrikstraat-16-bosschenhoofd": {
+  "firstSeen": "2026-12-03",
+  "rejected": "buiten zoekgebied (Bosschenhoofd)"
+ },
+ "100132-nieuwland-28-bavel": {
+  "firstSeen": "2026-12-03",
+  "rejected": "buiten zoekgebied (Bavel)"
+ },
  "etten-leur-4871la-164-leurse-dijk-b886fffc5af640952f246070f523cc21": {
   "firstSeen": "2026-12-03"
  },
@@ -51,15 +63,6 @@
   "firstSeen": "2026-12-03"
  },
  "102579-desmijndijk-44-roosendaal": {
-  "firstSeen": "2026-12-03"
- },
- "102507-arnoutlaan-17-hoeven": {
-  "firstSeen": "2026-12-03"
- },
- "102587-hendrikstraat-16-bosschenhoofd": {
-  "firstSeen": "2026-12-03"
- },
- "100132-nieuwland-28-bavel": {
   "firstSeen": "2026-12-03"
  }
 }
