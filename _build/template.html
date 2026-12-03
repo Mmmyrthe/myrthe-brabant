@@ -234,8 +234,8 @@ function card(x){
     <div class="row">
       <div class="scorebox" title="Matchscore 0–100 — zie de uitleg onderaan"><b>${x.score}</b><span>score</span></div>
       <div>
-        <h2><a href="${x.url}" target="_blank" rel="noopener">${x.adres}</a></h2>
-        <div class="plaats">${x.plaats} &middot; ${x.soort}${x.bouwjaar ? " &middot; bouwjaar " + x.bouwjaar : ""}</div>
+        <h2><a href="${x.url}" target="_blank" rel="noopener">${x.plaats} &ndash; ${x.adres}</a></h2>
+        <div class="plaats">${x.soort}${x.bouwjaar ? " &middot; bouwjaar " + x.bouwjaar : ""}</div>
         ${x.bronnen.length ? `<div class="bron">Bron: ${x.bronnen.join(" &middot; ")}</div>` : ""}
         <div class="specs">
           ${x.woon ? `<span>${x.woon}&nbsp;m&sup2; wonen</span>` : ""}
