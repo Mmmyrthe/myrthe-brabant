@@ -22,33 +22,6 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "verhuurd": true,
-  "note": "Stekkies: mogelijk al verhuurd — check snel"
- },
- {
-  "url": "https://vbtverhuurmakelaars.nl/woning/breda-maasdijk-185",
-  "adres": "Maasdijk 185",
-  "plaats": "Breda",
-  "prijs": 1105,
-  "sk": 2,
-  "woon": 68,
-  "soort": "",
-  "label": "",
-  "bouwjaar": "",
-  "foto": "https://vbtverhuurmakelaars.nl/images/3ffe4d-w300-s-fwj/maasdijk-185",
-  "bronnen": [
-   "Stekkies",
-   "Vbt verhuurmakelaars"
-  ],
-  "beschikbaar": "",
-  "beschikbaar_iso": "",
-  "deadline": "",
-  "deadline_iso": "",
-  "service": 0,
-  "inkomen": "",
-  "sociaal": false,
-  "buiten": "",
-  "verhuurd": false,
   "note": ""
  },
  {
@@ -74,8 +47,7 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "verhuurd": true,
-  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn; Stekkies: mogelijk al verhuurd — check snel"
+  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102266-beetslaan-87-roosendaal",
@@ -100,8 +72,7 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "verhuurd": true,
-  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn; Stekkies: mogelijk al verhuurd — check snel"
+  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102164-janvermeerlaan-184-roosendaal",
@@ -126,8 +97,7 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "verhuurd": true,
-  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn; Stekkies: mogelijk al verhuurd — check snel"
+  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102163-janvermeerlaan-182-roosendaal",
@@ -152,8 +122,7 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "verhuurd": true,
-  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn; Stekkies: mogelijk al verhuurd — check snel"
+  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102162-zavelpad-12-roosendaal",
@@ -178,8 +147,7 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "verhuurd": true,
-  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn; Stekkies: mogelijk al verhuurd — check snel"
+  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102161-zavelpad-10-roosendaal",
@@ -204,8 +172,7 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "verhuurd": true,
-  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn; Stekkies: mogelijk al verhuurd — check snel"
+  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102160-zavelpad-8-roosendaal",
@@ -230,8 +197,7 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "verhuurd": true,
-  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn; Stekkies: mogelijk al verhuurd — check snel"
+  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102158-zavelpad-6-roosendaal",
@@ -256,8 +222,7 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "verhuurd": true,
-  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn; Stekkies: mogelijk al verhuurd — check snel"
+  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn"
  },
  {
   "url": "https://vbtverhuurmakelaars.nl/woning/breda-stationslaan-3d17",
@@ -274,16 +239,15 @@
    "Stekkies",
    "Vbt verhuurmakelaars"
   ],
-  "beschikbaar": "",
-  "beschikbaar_iso": "",
+  "beschikbaar": "1 januari 2027",
+  "beschikbaar_iso": "2027-01-01",
   "deadline": "",
   "deadline_iso": "",
   "service": 0,
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "verhuurd": true,
-  "note": "Stekkies: mogelijk al verhuurd — check snel"
+  "note": "minimaal 12 maanden huren"
  },
  {
   "url": "https://www.heijblommakelaardij.nl/aanbod/woningaanbod/roosendaal/huur/huis-10864833-Nispensestraat-126/",
@@ -308,241 +272,6 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "verhuurd": true,
-  "note": "Stekkies: mogelijk al verhuurd — check snel"
- },
- {
-  "url": "https://findahouse.nl/aanbod/roosendaal/nieuwe-markt/6aeda1a59e9bcbd9a1ad63fd",
-  "adres": "Nieuwe Markt 90 B",
-  "plaats": "Roosendaal",
-  "prijs": 1400,
-  "sk": 3,
-  "woon": 90,
-  "soort": "",
-  "label": "",
-  "bouwjaar": "",
-  "foto": "",
-  "bronnen": [
-   "Stekkies",
-   "Find A House"
-  ],
-  "beschikbaar": "",
-  "beschikbaar_iso": "",
-  "deadline": "",
-  "deadline_iso": "",
-  "service": 0,
-  "inkomen": "",
-  "sociaal": false,
-  "buiten": "",
-  "verhuurd": true,
-  "note": "Stekkies: mogelijk al verhuurd — check snel"
- },
- {
-  "url": "https://www.cswonen.nl/objecten/portiekflat/jacob-van-ruijsdaelstraat-roosendaal-18081003/",
-  "adres": "Jacob van Ruijsdaelstraat",
-  "plaats": "Roosendaal",
-  "prijs": 865,
-  "sk": 2,
-  "woon": 69,
-  "soort": "",
-  "label": "",
-  "bouwjaar": "",
-  "foto": "https://www.cswonen.nl/app/uploads/pararius/84dd15cc-1-586x440.jpg",
-  "bronnen": [
-   "Stekkies",
-   "CS Wonen"
-  ],
-  "beschikbaar": "",
-  "beschikbaar_iso": "",
-  "deadline": "",
-  "deadline_iso": "",
-  "service": 0,
-  "inkomen": "",
-  "sociaal": false,
-  "buiten": "",
-  "verhuurd": true,
-  "note": "Stekkies: mogelijk al verhuurd — check snel"
- },
- {
-  "url": "https://www.cswonen.nl/objecten/bovenwoning/kadeplein-roosendaal-04094705/",
-  "adres": "Kadeplein (bovenwoning)",
-  "plaats": "Roosendaal",
-  "prijs": 1145,
-  "sk": 2,
-  "woon": 74,
-  "soort": "",
-  "label": "",
-  "bouwjaar": "",
-  "foto": "https://www.cswonen.nl/app/uploads/pararius/84176e50-586x440.jpg",
-  "bronnen": [
-   "Stekkies",
-   "CS Wonen"
-  ],
-  "beschikbaar": "",
-  "beschikbaar_iso": "",
-  "deadline": "",
-  "deadline_iso": "",
-  "service": 0,
-  "inkomen": "",
-  "sociaal": false,
-  "buiten": "",
-  "verhuurd": true,
-  "note": "Stekkies: mogelijk al verhuurd — check snel"
- },
- {
-  "url": "https://www.cswonen.nl/objecten/portiekflat/vughtstraat-roosendaal-19103301/",
-  "adres": "Vughtstraat (portiekflat)",
-  "plaats": "Roosendaal",
-  "prijs": 1165,
-  "sk": 2,
-  "woon": 82,
-  "soort": "",
-  "label": "",
-  "bouwjaar": "",
-  "foto": "https://www.cswonen.nl/app/uploads/pararius/05d29861-586x440.jpg",
-  "bronnen": [
-   "Stekkies",
-   "CS Wonen"
-  ],
-  "beschikbaar": "",
-  "beschikbaar_iso": "",
-  "deadline": "",
-  "deadline_iso": "",
-  "service": 0,
-  "inkomen": "",
-  "sociaal": false,
-  "buiten": "",
-  "verhuurd": true,
-  "note": "Stekkies: mogelijk al verhuurd — check snel"
- },
- {
-  "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102275-damstraat-76-c-roosendaal",
-  "adres": "Damstraat 76 C",
-  "plaats": "Roosendaal",
-  "prijs": 1166,
-  "sk": 2,
-  "woon": 76,
-  "soort": "",
-  "label": "",
-  "bouwjaar": "",
-  "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102275-6af71b553927c.jpeg",
-  "bronnen": [
-   "Stekkies",
-   "Klik voor Wonen"
-  ],
-  "beschikbaar": "",
-  "beschikbaar_iso": "",
-  "deadline": "",
-  "deadline_iso": "",
-  "service": 0,
-  "inkomen": "",
-  "sociaal": false,
-  "buiten": "",
-  "verhuurd": true,
-  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn; Stekkies: mogelijk al verhuurd — check snel"
- },
- {
-  "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102136-spoorstraat-308-g-roosendaal",
-  "adres": "Spoorstraat 308 G",
-  "plaats": "Roosendaal",
-  "prijs": 1228,
-  "sk": 2,
-  "woon": 62,
-  "soort": "",
-  "label": "",
-  "bouwjaar": "",
-  "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102136-6aed82e863d74.jpeg",
-  "bronnen": [
-   "Stekkies",
-   "Klik voor Wonen"
-  ],
-  "beschikbaar": "",
-  "beschikbaar_iso": "",
-  "deadline": "",
-  "deadline_iso": "",
-  "service": 0,
-  "inkomen": "",
-  "sociaal": false,
-  "buiten": "",
-  "verhuurd": true,
-  "note": "via Klik voor Wonen: inschrijving nodig; check kale huur en reageertermijn; Stekkies: mogelijk al verhuurd — check snel"
- },
- {
-  "url": "https://www.funda.nl/detail/huur/breda/appartement-anna-van-lotharingentoren-49/44689031/",
-  "adres": "Anna van Lotharingentoren 49",
-  "plaats": "Breda",
-  "prijs": 1230,
-  "sk": 2,
-  "woon": 99,
-  "soort": "",
-  "label": "",
-  "bouwjaar": "",
-  "foto": "https://cloud.funda.nl/tiara-media/61025cf6-b066-4ca8-a88a-da96a4e821d3/606c784a-fc42-4f9d-9da4-cd3f25b4b8c5?options=width=1080",
-  "bronnen": [
-   "Stekkies",
-   "Funda"
-  ],
-  "beschikbaar": "",
-  "beschikbaar_iso": "",
-  "deadline": "",
-  "deadline_iso": "",
-  "service": 0,
-  "inkomen": "",
-  "sociaal": false,
-  "buiten": "",
-  "verhuurd": true,
-  "note": "Stekkies: mogelijk al verhuurd — check snel"
- },
- {
-  "url": "https://ikwilhuren.nu/object/roosendaal-4707ds-5-klein-brabant-0dcee126f204470f33c638b2207aab07/",
-  "adres": "Klein Brabant 5",
-  "plaats": "Roosendaal",
-  "prijs": 1250,
-  "sk": 2,
-  "woon": 88,
-  "soort": "",
-  "label": "",
-  "bouwjaar": "",
-  "foto": "https://ikwilhuren.nu/media/5f/5f0598e431a4f281264fa05a9fd63a98/394x262/thumb.jpg",
-  "bronnen": [
-   "Stekkies",
-   "Ik Wil Huren"
-  ],
-  "beschikbaar": "",
-  "beschikbaar_iso": "",
-  "deadline": "",
-  "deadline_iso": "",
-  "service": 0,
-  "inkomen": "",
-  "sociaal": false,
-  "buiten": "",
-  "verhuurd": true,
-  "note": "Stekkies: mogelijk al verhuurd — check snel"
- },
- {
-  "url": "https://ikwilhuren.nu/object/breda-4816bx-298-terheijdenstraat-8041d43744012716968a9fe8e928abdf/",
-  "adres": "Terheijdenstraat 298",
-  "plaats": "Breda",
-  "prijs": 1270,
-  "sk": 2,
-  "woon": 75,
-  "soort": "",
-  "label": "",
-  "bouwjaar": "",
-  "foto": "https://ikwilhuren.nu/media/36/364376920918a60fcffb82b21832cb2f/394x262/thumb.jpg",
-  "bronnen": [
-   "Stekkies",
-   "Ik Wil Huren"
-  ],
-  "beschikbaar": "",
-  "beschikbaar_iso": "",
-  "deadline": "",
-  "deadline_iso": "",
-  "service": 0,
-  "inkomen": "",
-  "sociaal": false,
-  "buiten": "",
-  "verhuurd": true,
-  "note": "Stekkies: mogelijk al verhuurd — check snel"
+  "note": ""
  }
 ]

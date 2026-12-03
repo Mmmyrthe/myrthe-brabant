@@ -134,7 +134,7 @@
     <div>
       <div class="eyebrow">Huurhuis zoeken &middot; vanaf januari 2027</div>
       <h1>Huurhuis-tracker &mdash; West-Brabant</h1>
-      <p class="sub"><strong>Plaatsen:</strong> Zevenbergen, Oudenbosch, Etten-Leur, Roosendaal en Breda (omgeving telt ook mee). <strong>Eisen:</strong> huis of appartement, minimaal 3&nbsp;slaapkamers, kale huur tot &euro;&nbsp;1.200 per maand. <strong>Pluspunt:</strong> een station in het dorp of de stad.</p>
+      <p class="sub"><strong>Plaatsen:</strong> Zevenbergen, Oudenbosch, Etten-Leur, Roosendaal en Breda (omgeving telt ook mee). <strong>Eisen:</strong> huis of appartement, minimaal 3&nbsp;slaapkamers, kale huur tot &euro;&nbsp;1.200 per maand, geen tijdelijke huur korter dan 1 jaar, geen antikraak. <strong>Pluspunt:</strong> een station in het dorp of de stad.</p>
     </div>
     </div>
     <div class="updated">
@@ -177,22 +177,22 @@
 
   <h2 class="sectie">Huur <span class="sectie-sub">tot &euro; 1.200 p/mnd &middot; min. 3 slaapkamers</span></h2>
   <div class="list" id="list"></div>
-  <h2 class="sectie">Bijna passend <span class="sectie-sub">tot &euro; 1.400 p/mnd &oacute;f 2 slaapkamers &middot; net buiten de eisen</span></h2>
+  <h2 class="sectie">Bijna passend <span class="sectie-sub">3+ slaapkamers &middot; &euro; 1.200&ndash;1.400 p/mnd</span></h2>
   <div class="list" id="list-bijna"></div>
 
   <details class="uitleg">
     <summary>Wat betekenen de score en de labels?</summary>
     <div class="body">
-      <p><strong>Score (0&ndash;100):</strong> hoe goed de woning bij je wensen past. Telt mee: een van je vijf voorkeursplaatsen (+10), een station in de plaats (+8), lagere huur, meer slaapkamers, woonoppervlak, energielabel, tuin of balkon, en beschikbaar rond januari (+5). Boven de 75 is een sterke match.</p>
-      <p><strong>Bijna passend:</strong> woningen tot &euro;&nbsp;1.400 of met 2 slaapkamers. Bij Klik voor Wonen is de getoonde huur vaak inclusief servicekosten, dus de kale huur kan wel onder &euro;&nbsp;1.200 liggen. <span class="badge b-tuin">Mogelijk verhuurd</span> betekent dat de verzamelsite denkt dat de woning al weg is: check de advertentie.</p>
-      <p><span class="badge b-new">Nieuw</span> vandaag voor het eerst gevonden &middot; <span class="badge b-trein">Station</span> treinstation in de plaats &middot; <span class="badge b-plaats">Voorkeursplaats</span> Zevenbergen, Oudenbosch, Etten-Leur, Roosendaal of Breda &middot; <span class="badge b-label">Sociale huur</span> via een corporatie: inschrijving en inkomensgrens gelden.</p>
+      <p><strong>Score (0&ndash;100):</strong> hoe goed de woning bij je wensen past. Telt mee: een station in de plaats (+8), lagere huur, meer slaapkamers, woonoppervlak, energielabel, tuin of balkon, en beschikbaar rond januari (+5). Boven de 75 is een sterke match.</p>
+      <p><strong>Bijna passend:</strong> woningen met minimaal 3 slaapkamers en een huur tussen &euro;&nbsp;1.200 en &euro;&nbsp;1.400. Bij Klik voor Wonen is de getoonde huur vaak inclusief servicekosten, dus de kale huur kan wel onder &euro;&nbsp;1.200 liggen.</p>
+      <p><strong>Tijdelijke huur</strong> (contract van minimaal 1 jaar) staat onderaan de lijst. Korter dan 1 jaar, antikraak en ad-hoc-verhuur worden niet getoond.</p>
+      <p><span class="badge b-new">Nieuw</span> vandaag voor het eerst gevonden &middot; <span class="badge b-trein">Station</span> treinstation in de plaats &middot; <span class="badge b-label">Sociale huur</span> via een corporatie: inschrijving en inkomensgrens gelden.</p>
       <p><strong>Reageren v&oacute;&oacute;r:</strong> bij Klik voor Wonen en corporaties kun je maar een paar dagen reageren. Kijk daarom elke dag even.</p>
     </div>
   </details>
 
   <footer>
     <p><strong>Bronnen:</strong> Klik voor Wonen (corporaties in West-Brabant, o.a. Alwel, WonenBreburg, Woonkwartier), Funda, Pararius, Huurwoningen.nl, Vesteda, Stekkies en Marktplaats. Foto&rsquo;s komen rechtstreeks van de bron.</p>
-    <p><strong>Let op bij Marktplaats en particulieren:</strong> betaal nooit borg of huur v&oacute;&oacute;r je de woning zelf hebt bekeken en een contract hebt gezien.</p>
   </footer>
 </div>
 
@@ -212,7 +212,7 @@ function labelBadge(l){
 function card(x){
   const foto = x.foto ? `<img class="foto" src="${x.foto}" loading="lazy" alt="Foto ${x.adres}" referrerpolicy="no-referrer" onerror="this.closest('.huis').classList.add('nofoto')">` : "";
   const extra = [
-    x.beschikbaar ? `<span>Beschikbaar: <b>${x.beschikbaar}</b></span>` : "",
+    `<span>Te huur per: <b>${x.beschikbaar || "nog onbekend"}</b></span>`,
     x.deadline ? `<span>Reageren v&oacute;&oacute;r: <b>${x.deadline}</b></span>` : "",
     x.service ? `<span>Servicekosten: <b>&euro;&nbsp;${nf.format(x.service)}</b></span>` : "",
     x.inkomen ? `<span>Inkomenseis: <b>${x.inkomen}</b></span>` : "",
@@ -237,12 +237,9 @@ function card(x){
         <div class="badges">
           ${isNew(x) ? '<span class="badge b-new">Nieuw</span>' : ""}
           ${x.pin ? '<span class="badge b-new">Favoriet</span>' : ""}
-          ${x.voorkeur ? '<span class="badge b-plaats">Voorkeursplaats</span>' : ""}
           ${x.station ? '<span class="badge b-trein">Station</span>' : ""}
           ${x.sociaal ? '<span class="badge b-label">Sociale huur</span>' : ""}
-          ${x.verhuurd ? '<span class="badge b-tuin" title="Stekkies meldt: waarschijnlijk al verhuurd. Check de advertentie.">Mogelijk verhuurd</span>' : ""}
-          ${x.bijna && x.prijs > 1200 ? '<span class="badge b-tuin">Boven &euro;1.200</span>' : ""}
-          ${x.bijna && x.sk < 3 ? '<span class="badge b-tuin">2 slaapkamers</span>' : ""}
+          ${x.tijdelijk ? `<span class="badge b-tuin">Tijdelijk${x.tijdelijkMnd ? " " + x.tijdelijkMnd + " mnd" : ""}</span>` : ""}
           ${labelBadge(x.label)}
         </div>
       </div>
@@ -252,7 +249,7 @@ function card(x){
 function render(){
   const q = el("q").value.toLowerCase(), sort = el("f-sort").value;
   let rows = DATA.filter(x => !q || (x.adres+" "+x.plaats).toLowerCase().includes(q));
-  rows.sort((a,b)=> (b.pin?1:0)-(a.pin?1:0) ||
+  rows.sort((a,b)=> (b.pin?1:0)-(a.pin?1:0) || (a.tijdelijk?1:0)-(b.tijdelijk?1:0) ||
     (sort==="prijs" ? a.prijs-b.prijs :
      sort==="deadline" ? ((a.deadlineIso||"9999").localeCompare(b.deadlineIso||"9999")) :
      sort==="nieuw" ? (b.firstSeen.localeCompare(a.firstSeen) || b.score-a.score) : b.score-a.score));
