@@ -22,6 +22,8 @@ MIN_SK = 3
 MAX_BIJNA = 1750
 # Tijdelijke huur: korter dan 12 maanden niet tonen; 12+ maanden onderaan.
 # Antikraak en ad-hoc-verhuur nooit tonen.
+# Nooit seniorenwoningen (Myrthe, 03-12-2026)
+SENIOR = ("senior", "55+", "55-plus", "50+", "60+", "65+", "ouderen", "leeftijdsgrens", "minimumleeftijd")
 # Alleen deze plaatsen (Myrthe, 03-12-2026). Omliggende dorpen niet.
 PLAATSEN = {"breda", "roosendaal", "etten-leur", "oudenbosch", "zevenbergen"}
 VERBODEN = ("antikraak", "anti-kraak", "anti kraak", "ad hoc", "ad-hoc", "adhoc")
@@ -77,6 +79,8 @@ for w in listings:
     if w["sk"] < MIN_SK or w["prijs"] > MAX_BIJNA:
         skipped.append((w["adres"], ["buiten criteria"])); continue
     alltxt = (tekst + " " + (w.get("soort") or "") + " " + w["adres"]).lower()
+    if any(v in alltxt for v in SENIOR) or (w.get("min_leeftijd") or 0) >= 50:
+        skipped.append((w["adres"], ["seniorenwoning"])); continue
     if any(v in alltxt for v in VERBODEN):
         skipped.append((w["adres"], ["antikraak/ad hoc"])); continue
     tijdelijk = bool(w.get("tijdelijk"))
