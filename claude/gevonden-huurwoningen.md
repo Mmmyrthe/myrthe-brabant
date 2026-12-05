@@ -26,7 +26,7 @@ Criteria (per 03-12-2026):
 |---|---|---|---|---|---|---|
 | Toernooiveld 74 | Etten-Leur | € 933 | 3 | onbepaalde tijd (sociale huur) | 21 december 2026 | Klik voor Wonen |
 | Desmijndijk 44 | Roosendaal | € 933 | 3 | onbepaalde tijd (sociale huur) | 1 januari 2027 | Klik voor Wonen |
-| Adriaan van Bergenstraat 181 | Breda | € 764 | 3 |  | eind december 2026 | Klik voor Wonen |
+| Adriaan van Bergenstraat 181 | Breda | € 764 | 3 | onbepaalde tijd (sociale huur) | eind december 2026 | Klik voor Wonen |
 | Nieuwe Markt (galerijflat) | Roosendaal | € 1000 | 3 | onbepaalde tijd | nog onbekend | Stekkies, CS Wonen |
 | Stationslaan 3 D17 | Breda | € 1390 | 3 | minimaal 12 maanden | 1 januari 2027 | Stekkies, Vbt verhuurmakelaars |
 | Nispensestraat 126 | Roosendaal | € 1399 | 3 | onbepaalde tijd | nog onbekend | Stekkies, Heijblom Makelaardij |
