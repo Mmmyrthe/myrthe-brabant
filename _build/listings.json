@@ -141,9 +141,7 @@
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via Laurentius; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-07",
-  "contract": "onbepaalde tijd",
-  "status": "beschikbaar"
+  "gecontroleerd": "2026-12-07"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102518-monseigneurhopmansstraat-48-roosendaal",
@@ -171,9 +169,7 @@
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via Alwel; huishouden van minimaal 2 personen; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-07",
-  "contract": "onbepaalde tijd",
-  "status": "beschikbaar"
+  "gecontroleerd": "2026-12-07"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102578-oliviervannoortstraat-50-breda",
@@ -201,8 +197,6 @@
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via WonenBreburg; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-07",
-  "contract": "onbepaalde tijd",
-  "status": "beschikbaar"
+  "gecontroleerd": "2026-12-07"
  }
 ]
