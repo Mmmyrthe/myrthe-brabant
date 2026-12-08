@@ -22,8 +22,8 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "note": "gestoffeerd; borg € 1.000; gecontroleerd bij CS Wonen op 07-12",
-  "gecontroleerd": "2026-12-07",
+  "note": "gestoffeerd; borg € 1.000; gecontroleerd bij CS Wonen op 08-12",
+  "gecontroleerd": "2026-12-08",
   "status": "beschikbaar",
   "contract": "niet vermeld"
  },
@@ -50,8 +50,8 @@
   "inkomen": "",
   "sociaal": false,
   "buiten": "",
-  "note": "dakterras; beschikbaarheid permanent; status Beschikbaar bij Heijblom op 07-12",
-  "gecontroleerd": "2026-12-07",
+  "note": "dakterras; beschikbaarheid permanent; status Beschikbaar bij Heijblom op 08-12",
+  "gecontroleerd": "2026-12-08",
   "status": "beschikbaar",
   "contract": "onbepaalde tijd"
  },
@@ -113,7 +113,7 @@
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via Laurentius; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-07"
+  "gecontroleerd": "2026-12-08"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102518-monseigneurhopmansstraat-48-roosendaal",
@@ -141,7 +141,7 @@
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via Alwel; huishouden van minimaal 2 personen; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-07"
+  "gecontroleerd": "2026-12-08"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102578-oliviervannoortstraat-50-breda",
@@ -169,7 +169,7 @@
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via WonenBreburg; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-07"
+  "gecontroleerd": "2026-12-08"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102648-colijnstraat-33-breda",
@@ -197,6 +197,6 @@
   "tijdelijk_maanden": null,
   "min_leeftijd": 18,
   "note": "via WonenBreburg; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-07"
+  "gecontroleerd": "2026-12-08"
  }
 ]
