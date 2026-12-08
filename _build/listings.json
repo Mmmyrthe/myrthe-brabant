@@ -170,5 +170,63 @@
   "min_leeftijd": 18,
   "note": "via WonenBreburg; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig",
   "gecontroleerd": "2026-12-08"
+ },
+ {
+  "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102676-vaneffenlaan-21-roosendaal",
+  "adres": "Van Effenlaan 21",
+  "plaats": "Roosendaal",
+  "prijs": 1263,
+  "sk": 3,
+  "woon": 109,
+  "soort": "eengezinswoning",
+  "label": "A+",
+  "bouwjaar": "2013",
+  "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102676-6b181530c192d.jpg",
+  "bronnen": [
+   "Klik voor Wonen"
+  ],
+  "beschikbaar": "5 januari 2027",
+  "beschikbaar_iso": "2027-01-05",
+  "deadline": "11 december 2026, 16:00",
+  "deadline_iso": "2026-12-11",
+  "service": 1,
+  "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
+  "sociaal": true,
+  "buiten": "tuin",
+  "tijdelijk": false,
+  "tijdelijk_maanden": null,
+  "min_leeftijd": null,
+  "note": "via Alwel; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig",
+  "gecontroleerd": "2026-12-08"
+ },
+ {
+  "url": "https://www.cswonen.nl/objecten/eengezinswoning/donkenweg-roosendaal-04103947/",
+  "adres": "Donkenweg (hoekwoning)",
+  "plaats": "Roosendaal",
+  "prijs": 1395,
+  "sk": 3,
+  "woon": 130,
+  "soort": "eengezinswoning",
+  "label": "B",
+  "bouwjaar": "1971",
+  "foto": "https://www.cswonen.nl/app/uploads/pararius/2fb135ae-1-586x440.jpg",
+  "bronnen": [
+   "CS Wonen"
+  ],
+  "beschikbaar": "1 januari 2027",
+  "beschikbaar_iso": "2027-01-01",
+  "deadline": "",
+  "deadline_iso": "",
+  "service": 0,
+  "inkomen": "",
+  "sociaal": false,
+  "buiten": "tuin (westen) met twee bergingen",
+  "contract": "niet vermeld",
+  "tijdelijk": false,
+  "tijdelijk_maanden": null,
+  "min_leeftijd": null,
+  "status": "beschikbaar",
+  "gecontroleerd": "2026-12-08",
+  "note": "hoekwoning, gestoffeerd/deels gemeubileerd; 3 slaapkamers + zolderkamer; borg € 1.395; gecontroleerd bij CS Wonen op 08-12"
  }
 ]
