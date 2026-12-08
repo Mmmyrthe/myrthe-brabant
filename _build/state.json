@@ -247,6 +247,10 @@
   "firstSeen": "2026-12-08",
   "rejected": "verhuurd, € 3.000 (123Wonen)"
  },
+ "dr-struyckenplein": {
+  "firstSeen": "2026-12-08",
+  "rejected": "Dr. Struyckenplein Breda (Interhouse): 2 slaapkamers, € 2.300"
+ },
  "donkenweg-roosendaal-04103947": {
   "firstSeen": "2026-12-08"
  },
@@ -267,9 +271,5 @@
  },
  "102518-monseigneurhopmansstraat-48-roosendaal": {
   "firstSeen": "2026-12-07"
- },
- "dr-struyckenplein": {
-  "firstSeen": "2026-12-08",
-  "rejected": "Dr. Struyckenplein Breda (Interhouse): 2 slaapkamers, € 2.300"
  }
 }
