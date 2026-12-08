@@ -144,34 +144,6 @@
   "gecontroleerd": "2026-12-08"
  },
  {
-  "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102578-oliviervannoortstraat-50-breda",
-  "adres": "Olivier van Noortstraat 50",
-  "plaats": "Breda",
-  "prijs": 933,
-  "sk": 3,
-  "woon": 0,
-  "soort": "eengezinswoning",
-  "label": "A",
-  "bouwjaar": "",
-  "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102578-6b169fc4bd52b.jpg",
-  "bronnen": [
-   "Klik voor Wonen"
-  ],
-  "beschikbaar": "5 januari 2027",
-  "beschikbaar_iso": "2027-01-05",
-  "deadline": "10 december 2026, 15:00",
-  "deadline_iso": "2026-12-10",
-  "service": 2,
-  "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
-  "sociaal": true,
-  "buiten": "tuin",
-  "tijdelijk": false,
-  "tijdelijk_maanden": null,
-  "min_leeftijd": null,
-  "note": "via WonenBreburg; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-08"
- },
- {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102648-colijnstraat-33-breda",
   "adres": "Colijnstraat 33",
   "plaats": "Breda",
