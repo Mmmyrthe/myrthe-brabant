@@ -307,6 +307,10 @@
   "firstSeen": "2026-12-09",
   "rejected": "Interhouse Lachappellestraat Breda: € 1.775, 2 slaapkamers, tijdelijk gemeubileerd 1-2 t/m 23-6-2027"
  },
+ "marktplaats-a1535297131": {
+  "firstSeen": "2026-12-09",
+  "rejected": "Domiva-advertentie op Marktplaats zonder adres, verwijst naar onbekende verhuursite domiva.nl (lijkt Donkenweg/CS Wonen, € 1.395, 130 m²)"
+ },
  "donkenweg-roosendaal-04103947": {
   "firstSeen": "2026-12-08"
  },
@@ -324,6 +328,9 @@
  },
  "102420-adriaanvanbergenstraat-181-breda": {
   "firstSeen": "2026-12-04"
+ },
+ "102699-scherpenakker-35-breda": {
+  "firstSeen": "2026-12-09"
  },
  "102518-monseigneurhopmansstraat-48-roosendaal": {
   "firstSeen": "2026-12-07"
