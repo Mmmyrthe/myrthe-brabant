@@ -268,5 +268,35 @@
   "gecontroleerd": "2026-12-09",
   "status": "beschikbaar",
   "contract": "onbepaalde tijd (sociale huur)"
+ },
+ {
+  "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102705-tasmanstraat-56-breda",
+  "adres": "Tasmanstraat 56",
+  "plaats": "Breda",
+  "prijs": 933,
+  "sk": 3,
+  "woon": 0,
+  "soort": "eengezinswoning",
+  "label": "B",
+  "bouwjaar": "",
+  "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102705-6b19744e610be.jpg",
+  "bronnen": [
+   "Klik voor Wonen"
+  ],
+  "beschikbaar": "Per direct",
+  "beschikbaar_iso": "",
+  "deadline": "12 december 2026, 17:00",
+  "deadline_iso": "2026-12-12",
+  "service": 2,
+  "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
+  "sociaal": true,
+  "buiten": "tuin",
+  "tijdelijk": false,
+  "tijdelijk_maanden": null,
+  "min_leeftijd": null,
+  "note": "via WonenBreburg; huishouden van minimaal 2 personen; inschrijving bij Klik voor Wonen nodig",
+  "gecontroleerd": "2026-12-09",
+  "status": "beschikbaar",
+  "contract": "onbepaalde tijd (sociale huur)"
  }
 ]

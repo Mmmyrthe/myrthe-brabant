@@ -311,6 +311,14 @@
   "firstSeen": "2026-12-09",
   "rejected": "Domiva-advertentie op Marktplaats zonder adres, verwijst naar onbekende verhuursite domiva.nl (lijkt Donkenweg/CS Wonen, € 1.395, 130 m²)"
  },
+ "schatbewaardershof-299-48": {
+  "firstSeen": "2026-12-09",
+  "rejected": "123Wonen: Schatbewaardershof Etten-Leur € 1.975 (> € 1.750)"
+ },
+ "nieuwe-markt-roosendaal-29103728": {
+  "firstSeen": "2026-12-09",
+  "rejected": "CS Wonen: Nieuwe Markt Roosendaal, 1 slaapkamer"
+ },
  "donkenweg-roosendaal-04103947": {
   "firstSeen": "2026-12-08"
  },
@@ -328,6 +336,9 @@
  },
  "102420-adriaanvanbergenstraat-181-breda": {
   "firstSeen": "2026-12-04"
+ },
+ "102705-tasmanstraat-56-breda": {
+  "firstSeen": "2026-12-09"
  },
  "102699-scherpenakker-35-breda": {
   "firstSeen": "2026-12-09"
