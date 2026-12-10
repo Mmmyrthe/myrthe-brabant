@@ -284,5 +284,33 @@
   "min_leeftijd": null,
   "note": "via WonenBreburg; inschrijving bij Klik voor Wonen nodig",
   "gecontroleerd": "2026-12-10"
+ },
+ {
+  "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102723-markendaalseweg-117-breda",
+  "adres": "Markendaalseweg 117",
+  "plaats": "Breda",
+  "prijs": 933,
+  "sk": 3,
+  "woon": 72,
+  "soort": "maisonnette",
+  "label": "B",
+  "bouwjaar": "1984",
+  "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102723-6b1ac12761d4a.jpeg",
+  "bronnen": [
+   "Klik voor Wonen"
+  ],
+  "beschikbaar": "21 december 2026",
+  "beschikbaar_iso": "2026-12-21",
+  "deadline": "13 december 2026, 16:00",
+  "deadline_iso": "2026-12-13",
+  "service": 60,
+  "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
+  "sociaal": true,
+  "buiten": "",
+  "tijdelijk": false,
+  "tijdelijk_maanden": null,
+  "min_leeftijd": null,
+  "note": "via Alwel; inschrijving bij Klik voor Wonen nodig",
+  "gecontroleerd": "2026-12-10"
  }
 ]
