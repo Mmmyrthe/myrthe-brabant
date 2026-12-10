@@ -60,34 +60,6 @@
   "contract": "onbepaalde tijd"
  },
  {
-  "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102648-colijnstraat-33-breda",
-  "adres": "Colijnstraat 33",
-  "plaats": "Breda",
-  "prijs": 764,
-  "sk": 3,
-  "woon": 0,
-  "soort": "eengezinswoning",
-  "label": "A",
-  "bouwjaar": "1952",
-  "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102648-6b16c349ec92e.jpg",
-  "bronnen": [
-   "Klik voor Wonen"
-  ],
-  "beschikbaar": "Per direct",
-  "beschikbaar_iso": "",
-  "deadline": "10 december 2026, 19:00",
-  "deadline_iso": "2026-12-10",
-  "service": 16,
-  "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
-  "sociaal": true,
-  "buiten": "tuin",
-  "tijdelijk": false,
-  "tijdelijk_maanden": null,
-  "min_leeftijd": 18,
-  "note": "via WonenBreburg; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-10"
- },
- {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102676-vaneffenlaan-21-roosendaal",
   "adres": "Van Effenlaan 21",
   "plaats": "Roosendaal",
