@@ -88,34 +88,6 @@
   "gecontroleerd": "2026-12-10"
  },
  {
-  "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102518-monseigneurhopmansstraat-48-roosendaal",
-  "adres": "Monseigneur Hopmansstraat 48",
-  "plaats": "Roosendaal",
-  "prijs": 933,
-  "sk": 3,
-  "woon": 0,
-  "soort": "eengezinswoning",
-  "label": "E",
-  "bouwjaar": "1953",
-  "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102518-6b0946a918750.jpg",
-  "bronnen": [
-   "Klik voor Wonen"
-  ],
-  "beschikbaar": "28 december 2026",
-  "beschikbaar_iso": "2026-12-28",
-  "deadline": "10 december 2026, 10:00",
-  "deadline_iso": "2026-12-10",
-  "service": 5,
-  "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
-  "sociaal": true,
-  "buiten": "",
-  "tijdelijk": false,
-  "tijdelijk_maanden": null,
-  "min_leeftijd": null,
-  "note": "via Alwel; huishouden van minimaal 2 personen; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-10"
- },
- {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102648-colijnstraat-33-breda",
   "adres": "Colijnstraat 33",
   "plaats": "Breda",
@@ -283,6 +255,34 @@
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via WonenBreburg; huishouden van minimaal 2 personen; inschrijving bij Klik voor Wonen nodig",
+  "gecontroleerd": "2026-12-10"
+ },
+ {
+  "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102708-willembarentszstraat-19-roosendaal",
+  "adres": "Willem Barentszstraat 19",
+  "plaats": "Roosendaal",
+  "prijs": 933,
+  "sk": 3,
+  "woon": 0,
+  "soort": "eengezinswoning",
+  "label": "A+",
+  "bouwjaar": "",
+  "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102708-6b1a60b17a39b.jpg",
+  "bronnen": [
+   "Klik voor Wonen"
+  ],
+  "beschikbaar": "14 december 2026",
+  "beschikbaar_iso": "2026-12-14",
+  "deadline": "13 december 2026, 10:00",
+  "deadline_iso": "2026-12-13",
+  "service": 1,
+  "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
+  "sociaal": true,
+  "buiten": "",
+  "tijdelijk": false,
+  "tijdelijk_maanden": null,
+  "min_leeftijd": null,
+  "note": "via Alwel; huishouden van minimaal 2 personen; inschrijving bij Klik voor Wonen nodig",
   "gecontroleerd": "2026-12-10"
  }
 ]
