@@ -11,7 +11,9 @@ Elk object in listings.json:
   deadline (tekst), deadline_iso, service (servicekosten, getal),
   inkomen (tekst), sociaal (true/false), buiten (tuin/balkon tekst, mag leeg),
   note (korte opmerking), pin (favoriet),
-  tijdelijk (true/false), tijdelijk_maanden (getal of null)
+  tijdelijk (true/false), tijdelijk_maanden (getal of null),
+  aangeboden_sinds (YYYY-MM-DD: sinds wanneer de aanbieder hem aanbiedt; leeg = onbekend,
+  dan toont de site de datum waarop wij hem voor het eerst vonden)
 """
 import json, statistics, sys, os, html
 
@@ -118,6 +120,7 @@ for w in listings:
         "bijna": w["sk"] < MIN_SK or w["prijs"] > MAX_HUUR, "tijdelijk": tijdelijk, "tijdelijkMnd": w.get("tijdelijk_maanden") or 0,
         "kvw": is_kvw(w), "score": score(w), "gecontroleerd": esc(w.get("gecontroleerd") or ""),
         "firstSeen": first, "status": "nieuw" if i in new_ids else "actueel",
+        "aangeboden": esc((w.get("aangeboden_sinds") or "")[:10]),
     })
 items.sort(key=lambda x: (not x["pin"], x["tijdelijk"], -x["score"]))
 

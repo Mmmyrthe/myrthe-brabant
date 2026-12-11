@@ -253,6 +253,17 @@ function labelBadge(l){
   const cls = l.startsWith("A") ? "b-eA" : l==="B" ? "b-eB" : l==="C" ? "b-eC" : l==="D" ? "b-eD" : l==="E" ? "b-eE" : "b-eFG";
   return `<span class="badge ${cls}" title="Energielabel ${l}">Energielabel ${l}</span>`;
 }
+function dagenGeleden(iso){
+  const d = Math.round((new Date(new Date().toISOString().slice(0,10)) - new Date(iso)) / 86400000);
+  return d <= 0 ? "vandaag" : d === 1 ? "gisteren" : d + " dagen";
+}
+function aangebodenTxt(x){
+  const iso = x.aangeboden || x.firstSeen; if(!iso) return "";
+  const nl = iso.split("-").reverse().join("-"), dg = dagenGeleden(iso);
+  const duur = dg === "vandaag" || dg === "gisteren" ? dg : dg + " geleden";
+  return x.aangeboden ? `<span title="Datum waarop de aanbieder de woning online zette">Aangeboden sinds: <b>${nl}</b> (${duur})</span>`
+    : `<span title="De aanbieder vermeldt geen datum; dit is de dag waarop wij hem voor het eerst vonden">Aangeboden sinds: <b>uiterlijk ${nl}</b> (${duur})</span>`;
+}
 function card(x){
   const foto = x.foto ? `<img class="foto" src="${x.foto}" loading="lazy" alt="Foto ${x.adres}" referrerpolicy="no-referrer" onerror="this.closest('.huis').classList.add('nofoto')">` : "";
   const extra = [
@@ -260,6 +271,7 @@ function card(x){
     x.deadline ? `<span>Reageren v&oacute;&oacute;r: <b>${x.deadline}</b></span>` : "",
     x.service ? `<span>Servicekosten: <b>&euro;&nbsp;${nf.format(x.service)}</b></span>` : "",
     x.inkomen ? `<span>Inkomenseis: <b>${x.inkomen}</b></span>` : "",
+    aangebodenTxt(x),
     x.gecontroleerd ? `<span>Gecontroleerd bij aanbieder: <b>${x.gecontroleerd.split("-").reverse().join("-")}</b></span>` : "",
   ].join("");
   return `<article class="huis${x.foto ? '' : ' nofoto'}">
@@ -342,7 +354,8 @@ function kvwItem(x, oud){
     inkomen:"inkomensgrens geldt (hangt af van huishouden)", sociaal:true, note:escH(note.join("; ")),
     buiten: x.tuin===1 ? "tuin" : x.balcony===1 ? "balkon" : "",
     gecontroleerd: new Date().toISOString().slice(0,10), pin: oud ? oud.pin : false, bijna:false, tijdelijk:false, tijdelijkMnd:0, kvw:true,
-    firstSeen: oud ? oud.firstSeen : new Date().toISOString().slice(0,10), status: oud ? oud.status : "nieuw" };
+    firstSeen: oud ? oud.firstSeen : new Date().toISOString().slice(0,10), status: oud ? oud.status : "nieuw",
+    aangeboden: x.publicationDate ? ams(x.publicationDate).iso : (oud ? oud.aangeboden : "") };
   w.score = scoreOf(w); return w; }
 async function verversen(){
   const knop = el("ververs"), st = el("ververs-status");

@@ -49,7 +49,7 @@ def main():
         if (x.get("dwellingType") or {}).get("categorie") != "woning": continue
         if (x.get("city") or {}).get("name") not in PLAATSEN or senior(x): continue
         key = x["urlKey"]
-        av, cl = dt(x.get("availableFromDate")), dt(x.get("closingDate"))
+        av, cl, pub = dt(x.get("availableFromDate")), dt(x.get("closingDate")), dt(x.get("publicationDate"))
         note = ["via %s" % ((x.get("corporation") or {}).get("name") or "corporatie")]
         if x.get("minimumHouseholdSize"): note.append("huishouden van minimaal %s personen" % x["minimumHouseholdSize"])
         if (x.get("model") or {}).get("code") == "lotingmodel": note.append("loting")
@@ -71,6 +71,7 @@ def main():
             "service": round(x.get("serviceCosts") or 0),
             "inkomen": "inkomensgrens geldt (hangt af van huishouden)", "sociaal": True,
             "buiten": "tuin" if x.get("tuin") == 1 else ("balkon" if x.get("balcony") == 1 else ""),
+            "aangeboden_sinds": pub.date().isoformat() if pub else "",
             "tijdelijk": False, "tijdelijk_maanden": None, "min_leeftijd": x.get("minimumAge"),
             "note": "; ".join(note), "gecontroleerd": datetime.now(TZ).date().isoformat(),
         }

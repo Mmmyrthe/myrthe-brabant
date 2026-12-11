@@ -81,13 +81,12 @@
   "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
   "sociaal": true,
   "buiten": "tuin",
+  "aangeboden_sinds": "2026-12-08",
   "tijdelijk": false,
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via Alwel; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-11",
-  "status": "beschikbaar",
-  "contract": "onbepaalde tijd"
+  "gecontroleerd": "2026-12-11"
  },
  {
   "url": "https://www.cswonen.nl/objecten/eengezinswoning/donkenweg-roosendaal-04103947/",
@@ -117,7 +116,8 @@
   "min_leeftijd": null,
   "status": "beschikbaar",
   "gecontroleerd": "2026-12-11",
-  "note": "hoekwoning, gestoffeerd/deels gemeubileerd; 3 slaapkamers + zolderkamer; borg € 1.395; gecontroleerd bij CS Wonen op 09-12"
+  "note": "hoekwoning, gestoffeerd/deels gemeubileerd; 3 slaapkamers + zolderkamer; borg € 1.395; gecontroleerd bij CS Wonen op 09-12",
+  "aangeboden_sinds": "2026-12-08"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102680-haverschmidtlaan-21-roosendaal",
@@ -141,13 +141,12 @@
   "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
   "sociaal": true,
   "buiten": "tuin",
+  "aangeboden_sinds": "2026-12-08",
   "tijdelijk": false,
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via Alwel; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-11",
-  "status": "beschikbaar",
-  "contract": "onbepaalde tijd"
+  "gecontroleerd": "2026-12-11"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102705-tasmanstraat-56-breda",
@@ -171,13 +170,12 @@
   "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
   "sociaal": true,
   "buiten": "tuin",
+  "aangeboden_sinds": "2026-12-09",
   "tijdelijk": false,
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via WonenBreburg; huishouden van minimaal 2 personen; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-11",
-  "status": "beschikbaar",
-  "contract": "onbepaalde tijd"
+  "gecontroleerd": "2026-12-11"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102708-willembarentszstraat-19-roosendaal",
@@ -201,13 +199,12 @@
   "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
   "sociaal": true,
   "buiten": "",
+  "aangeboden_sinds": "2026-12-10",
   "tijdelijk": false,
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via Alwel; huishouden van minimaal 2 personen; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-11",
-  "status": "beschikbaar",
-  "contract": "onbepaalde tijd"
+  "gecontroleerd": "2026-12-11"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102716-beryldijk-130-roosendaal",
@@ -231,13 +228,12 @@
   "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
   "sociaal": true,
   "buiten": "tuin",
+  "aangeboden_sinds": "2026-12-10",
   "tijdelijk": false,
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via Alwel; huishouden van minimaal 2 personen; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-11",
-  "status": "beschikbaar",
-  "contract": "onbepaalde tijd"
+  "gecontroleerd": "2026-12-11"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102724-hazelaarstraat-26-breda",
@@ -261,13 +257,12 @@
   "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
   "sociaal": true,
   "buiten": "tuin",
+  "aangeboden_sinds": "2026-12-10",
   "tijdelijk": false,
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via WonenBreburg; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-11",
-  "status": "beschikbaar",
-  "contract": "onbepaalde tijd"
+  "gecontroleerd": "2026-12-11"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102723-markendaalseweg-117-breda",
@@ -291,13 +286,12 @@
   "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
   "sociaal": true,
   "buiten": "",
+  "aangeboden_sinds": "2026-12-10",
   "tijdelijk": false,
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via Alwel; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-11",
-  "status": "beschikbaar",
-  "contract": "onbepaalde tijd"
+  "gecontroleerd": "2026-12-11"
  },
  {
   "url": "https://ikwilhuren.nu/object/breda-4827ma-250-maasdijk-9b182de17c6e674f38f1e604b289122a/",
@@ -351,12 +345,11 @@
   "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
   "sociaal": true,
   "buiten": "balkon",
+  "aangeboden_sinds": "2026-12-11",
   "tijdelijk": false,
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via Alwel; loting; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-11",
-  "status": "beschikbaar",
-  "contract": "onbepaalde tijd"
+  "gecontroleerd": "2026-12-11"
  }
 ]
