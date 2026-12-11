@@ -284,5 +284,35 @@
   "min_leeftijd": null,
   "note": "via Alwel; inschrijving bij Klik voor Wonen nodig",
   "gecontroleerd": "2026-12-11"
+ },
+ {
+  "url": "https://ikwilhuren.nu/object/breda-4827ma-250-maasdijk-9b182de17c6e674f38f1e604b289122a/",
+  "adres": "Maasdijk 250",
+  "plaats": "Breda",
+  "prijs": 1450,
+  "sk": 3,
+  "woon": 121,
+  "soort": "eengezinswoning (laanwoning)",
+  "label": "A",
+  "bouwjaar": "",
+  "foto": "https://ikwilhuren.nu/media/21/21b6dd27a77530a3a868d1994b74ac97/1200x630/6744760-soomedia-4.jpg",
+  "bronnen": [
+   "MVGM / ikwilhuren"
+  ],
+  "beschikbaar": "16 maart 2027",
+  "beschikbaar_iso": "2027-03-16",
+  "deadline": "",
+  "deadline_iso": "",
+  "service": 0,
+  "inkomen": "",
+  "sociaal": false,
+  "buiten": "tuin",
+  "contract": "niet vermeld",
+  "tijdelijk": false,
+  "tijdelijk_maanden": null,
+  "min_leeftijd": null,
+  "status": "beschikbaar",
+  "gecontroleerd": "2026-12-11",
+  "note": "Waterdonken West; 3 slaapkamers + vrij indeelbare zolder (vaste trap); waarborg zelfstandigen € 2.900; gecontroleerd bij MVGM/ikwilhuren op 11-12"
  }
 ]
