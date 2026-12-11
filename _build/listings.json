@@ -60,35 +60,6 @@
   "contract": "onbepaalde tijd"
  },
  {
-  "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102676-vaneffenlaan-21-roosendaal",
-  "adres": "Van Effenlaan 21",
-  "plaats": "Roosendaal",
-  "prijs": 1263,
-  "sk": 3,
-  "woon": 109,
-  "soort": "eengezinswoning",
-  "label": "A+",
-  "bouwjaar": "2013",
-  "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102676-6b181530c192d.jpg",
-  "bronnen": [
-   "Klik voor Wonen"
-  ],
-  "beschikbaar": "5 januari 2027",
-  "beschikbaar_iso": "2027-01-05",
-  "deadline": "11 december 2026, 16:00",
-  "deadline_iso": "2026-12-11",
-  "service": 1,
-  "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
-  "sociaal": true,
-  "buiten": "tuin",
-  "aangeboden_sinds": "2026-12-08",
-  "tijdelijk": false,
-  "tijdelijk_maanden": null,
-  "min_leeftijd": null,
-  "note": "via Alwel; huishouden van minimaal 3 personen; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-11"
- },
- {
   "url": "https://www.cswonen.nl/objecten/eengezinswoning/donkenweg-roosendaal-04103947/",
   "adres": "Donkenweg (hoekwoning)",
   "plaats": "Roosendaal",
@@ -118,35 +89,6 @@
   "gecontroleerd": "2026-12-11",
   "note": "hoekwoning, gestoffeerd/deels gemeubileerd; 3 slaapkamers + zolderkamer; borg € 1.395; gecontroleerd bij CS Wonen op 09-12",
   "aangeboden_sinds": "2026-12-08"
- },
- {
-  "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102680-haverschmidtlaan-21-roosendaal",
-  "adres": "Haverschmidtlaan 21",
-  "plaats": "Roosendaal",
-  "prijs": 960,
-  "sk": 3,
-  "woon": 91,
-  "soort": "eengezinswoning",
-  "label": "A",
-  "bouwjaar": "1967",
-  "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102680-6b181a51130e6.jpg",
-  "bronnen": [
-   "Klik voor Wonen"
-  ],
-  "beschikbaar": "7 januari 2027",
-  "beschikbaar_iso": "2027-01-07",
-  "deadline": "11 december 2026, 16:00",
-  "deadline_iso": "2026-12-11",
-  "service": 1,
-  "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
-  "sociaal": true,
-  "buiten": "tuin",
-  "aangeboden_sinds": "2026-12-08",
-  "tijdelijk": false,
-  "tijdelijk_maanden": null,
-  "min_leeftijd": null,
-  "note": "via Alwel; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-11"
  },
  {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102705-tasmanstraat-56-breda",
