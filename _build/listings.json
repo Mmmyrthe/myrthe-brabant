@@ -294,36 +294,6 @@
   "gecontroleerd": "2026-12-11"
  },
  {
-  "url": "https://ikwilhuren.nu/object/breda-4827ma-250-maasdijk-9b182de17c6e674f38f1e604b289122a/",
-  "adres": "Maasdijk 250",
-  "plaats": "Breda",
-  "prijs": 1450,
-  "sk": 3,
-  "woon": 121,
-  "soort": "eengezinswoning (laanwoning)",
-  "label": "A",
-  "bouwjaar": "",
-  "foto": "https://ikwilhuren.nu/media/21/21b6dd27a77530a3a868d1994b74ac97/1200x630/6744760-soomedia-4.jpg",
-  "bronnen": [
-   "MVGM / ikwilhuren"
-  ],
-  "beschikbaar": "16 maart 2027",
-  "beschikbaar_iso": "2027-03-16",
-  "deadline": "",
-  "deadline_iso": "",
-  "service": 0,
-  "inkomen": "",
-  "sociaal": false,
-  "buiten": "tuin",
-  "contract": "niet vermeld",
-  "tijdelijk": false,
-  "tijdelijk_maanden": null,
-  "min_leeftijd": null,
-  "status": "beschikbaar",
-  "gecontroleerd": "2026-12-11",
-  "note": "Waterdonken West; 3 slaapkamers + vrij indeelbare zolder (vaste trap); waarborg zelfstandigen € 2.900; gecontroleerd bij MVGM/ikwilhuren op 11-12"
- },
- {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102735-burgemeesterfreijterslaan-509-roosendaal",
   "adres": "Burgemeester Freijterslaan 509",
   "plaats": "Roosendaal",
@@ -350,6 +320,35 @@
   "tijdelijk_maanden": null,
   "min_leeftijd": null,
   "note": "via Alwel; loting; inschrijving bij Klik voor Wonen nodig",
+  "gecontroleerd": "2026-12-11"
+ },
+ {
+  "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102276-bisschopshoeve-250-breda",
+  "adres": "Bisschopshoeve 250",
+  "plaats": "Breda",
+  "prijs": 764,
+  "sk": 4,
+  "woon": 0,
+  "soort": "appartement met lift",
+  "label": "",
+  "bouwjaar": "1973",
+  "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102276-6b1bed86e94fe.jpg",
+  "bronnen": [
+   "Klik voor Wonen"
+  ],
+  "beschikbaar": "24 december 2026",
+  "beschikbaar_iso": "2026-12-24",
+  "deadline": "16 december 2026, 15:00",
+  "deadline_iso": "2026-12-16",
+  "service": 78,
+  "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
+  "sociaal": true,
+  "buiten": "balkon",
+  "aangeboden_sinds": "2026-12-11",
+  "tijdelijk": false,
+  "tijdelijk_maanden": null,
+  "min_leeftijd": null,
+  "note": "via Laurentius; inschrijving bij Klik voor Wonen nodig",
   "gecontroleerd": "2026-12-11"
  }
 ]
