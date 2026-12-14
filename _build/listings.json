@@ -91,35 +91,6 @@
   "aangeboden_sinds": "2026-12-08"
  },
  {
-  "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102724-hazelaarstraat-26-breda",
-  "adres": "Hazelaarstraat 26",
-  "plaats": "Breda",
-  "prijs": 764,
-  "sk": 3,
-  "woon": 0,
-  "soort": "eengezinswoning",
-  "label": "A",
-  "bouwjaar": "",
-  "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102724-1.JPG",
-  "bronnen": [
-   "Klik voor Wonen"
-  ],
-  "beschikbaar": "8 januari 2027",
-  "beschikbaar_iso": "2027-01-08",
-  "deadline": "15 december 2026, 15:00",
-  "deadline_iso": "2026-12-15",
-  "service": 2,
-  "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
-  "sociaal": true,
-  "buiten": "tuin",
-  "aangeboden_sinds": "2026-12-10",
-  "tijdelijk": false,
-  "tijdelijk_maanden": null,
-  "min_leeftijd": null,
-  "note": "via WonenBreburg; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-14"
- },
- {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102276-bisschopshoeve-250-breda",
   "adres": "Bisschopshoeve 250",
   "plaats": "Breda",
