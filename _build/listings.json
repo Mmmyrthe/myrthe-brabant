@@ -120,35 +120,6 @@
   "gecontroleerd": "2026-12-14"
  },
  {
-  "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102735-burgemeesterfreijterslaan-509-roosendaal",
-  "adres": "Burgemeester Freijterslaan 509",
-  "plaats": "Roosendaal",
-  "prijs": 933,
-  "sk": 3,
-  "woon": 66,
-  "soort": "appartement zonder lift",
-  "label": "A",
-  "bouwjaar": "1959",
-  "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102735-1.jpg",
-  "bronnen": [
-   "Klik voor Wonen"
-  ],
-  "beschikbaar": "per direct",
-  "beschikbaar_iso": "",
-  "deadline": "14 december 2026, 12:45",
-  "deadline_iso": "2026-12-14",
-  "service": 25,
-  "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
-  "sociaal": true,
-  "buiten": "balkon",
-  "aangeboden_sinds": "2026-12-11",
-  "tijdelijk": false,
-  "tijdelijk_maanden": null,
-  "min_leeftijd": null,
-  "note": "via Alwel; loting; inschrijving bij Klik voor Wonen nodig",
-  "gecontroleerd": "2026-12-14"
- },
- {
   "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102276-bisschopshoeve-250-breda",
   "adres": "Bisschopshoeve 250",
   "plaats": "Breda",
