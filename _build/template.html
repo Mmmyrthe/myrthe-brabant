@@ -111,7 +111,9 @@
   .specs span{white-space:nowrap; font-variant-numeric:tabular-nums}
   .extra{font-size:.78rem; color:var(--muted); margin-top:.3rem; display:flex; flex-wrap:wrap; gap:.2rem .9rem}
   .extra b{color:var(--ink); font-weight:600}
-  .specs .dim{color:var(--muted)}
+  .specs .dim{color:var(--muted); white-space:normal}
+  .row > div{min-width:0}
+  .huis h2, .plaats, .specs, .extra, .bron{overflow-wrap:anywhere}
   .prijs{text-align:right}
   .prijs b{font-size:1.05rem; font-variant-numeric:tabular-nums; white-space:nowrap}
   .prijs .kk{display:block; font-size:.72rem; color:var(--muted)}
@@ -142,7 +144,8 @@
   footer{margin-top:2rem; font-size:.78rem; color:var(--muted); max-width:70ch}
   footer p+p{margin-top:.5rem}
   @media (max-width:640px){
-    .row{grid-template-columns:2.7rem 1fr}
+    .row{grid-template-columns:2.7rem minmax(0,1fr)}
+    .extra span{white-space:normal}
     .prijs{grid-column:2; text-align:left}
     .badges{justify-content:flex-start}
     .updated{text-align:left}
@@ -270,7 +273,6 @@ function card(x){
     `<span>Te huur per: <b>${x.beschikbaar || "nog onbekend"}</b></span>`,
     x.deadline ? `<span>Reageren v&oacute;&oacute;r: <b>${x.deadline}</b></span>` : "",
     x.service ? `<span>Servicekosten: <b>&euro;&nbsp;${nf.format(x.service)}</b></span>` : "",
-    x.inkomen ? `<span>Inkomenseis: <b>${x.inkomen}</b></span>` : "",
     aangebodenTxt(x),
     x.gecontroleerd ? `<span>Gecontroleerd bij aanbieder: <b>${x.gecontroleerd.split("-").reverse().join("-")}</b></span>` : "",
   ].join("");
