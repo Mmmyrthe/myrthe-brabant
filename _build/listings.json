@@ -89,34 +89,5 @@
     "gecontroleerd": "2026-12-15",
     "note": "hoekwoning, gestoffeerd/deels gemeubileerd; 3 slaapkamers + zolderkamer; borg € 1.395; gecontroleerd bij CS Wonen op 09-12",
     "aangeboden_sinds": "2026-12-08"
-  },
-  {
-    "url": "https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/102276-bisschopshoeve-250-breda",
-    "adres": "Bisschopshoeve 250",
-    "plaats": "Breda",
-    "prijs": 764,
-    "sk": 4,
-    "woon": 0,
-    "soort": "appartement met lift",
-    "label": "",
-    "bouwjaar": "1973",
-    "foto": "https://www.klikvoorwonen.nl/portal/uploads/dwelling/pictures/102276-6b1bed86e94fe.jpg",
-    "bronnen": [
-      "Klik voor Wonen"
-    ],
-    "beschikbaar": "24 december 2026",
-    "beschikbaar_iso": "2026-12-24",
-    "deadline": "16 december 2026, 15:00",
-    "deadline_iso": "2026-12-16",
-    "service": 78,
-    "inkomen": "inkomensgrens geldt (hangt af van huishouden)",
-    "sociaal": true,
-    "buiten": "balkon",
-    "aangeboden_sinds": "2026-12-11",
-    "tijdelijk": false,
-    "tijdelijk_maanden": null,
-    "min_leeftijd": null,
-    "note": "via Laurentius; inschrijving bij Klik voor Wonen nodig",
-    "gecontroleerd": "2026-12-15"
   }
 ]
