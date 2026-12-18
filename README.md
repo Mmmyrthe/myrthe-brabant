@@ -1,9 +1,4 @@
-# Huurhuis-tracker West-Brabant
+# Huurhuis-tracker West-Brabant (gearchiveerd)
 
-Live: https://myrthe.fereale.nl
-
-- `index.html`: de site, wordt gemaakt door `_build/render.py`
-- `_build/listings.json`: de gevonden huurwoningen
-- `claude/gevonden-huurwoningen.md`: logboek van de zoektaak
-
-Niet aanpassen: `CNAME`, `.nojekyll`.
+Huurhuis gevonden: de zoektocht is op 18-12-2026 gestopt en de site staat offline.
+Alles van de zoektocht staat in [`_archief/`](_archief/LEESMIJ.md).

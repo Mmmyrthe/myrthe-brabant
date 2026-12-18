@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://klikvoorwonen-aanbodapi.zig365.nl https://*.workers.dev https://*.cloudfunctions.net https://*.run.app; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script>if(location.protocol==="http:"&&location.hostname!=="localhost"){location.replace("https://"+location.host+location.pathname+location.search);}</script>
+<title>Huurhuis-tracker &middot; West-Brabant</title>
+<style>
+  :root{
+    --bg:#fff6f3; --card:#ffffff; --ink:#3a2027; --muted:#8a6b70; --line:#f3dcd8;
+    --accent:#c23b6a; --accent-soft:#fde3ea; --gold:#d9822b; --new:#c23b6a; --fries:#e5678c; --fries-dk:#f0956a; --rood:#f6c35b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{font-size:16px}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.45; padding:2rem 1rem 4rem;
+    font-feature-settings:"kern" 1,"liga" 1; text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:960px; margin:0 auto}
+  header{margin-bottom:1.75rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--fries),var(--fries-dk)); color:#fff; border-radius:16px;
+    padding:1.4rem 1.5rem; border-bottom:5px solid var(--rood); box-shadow:0 6px 18px rgba(194,59,106,.20)}
+  .kop{display:flex; gap:1.1rem; align-items:center}
+  .hart{width:68px; height:68px; flex-shrink:0; filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+  header .sub{color:rgba(255,255,255,.86)} header .sub strong{color:#fff}
+  header .eyebrow{color:#fff3d6}
+  header .updated{background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.28); color:#fff}
+  header .updated .lbl{color:rgba(255,255,255,.75)}
+  .eyebrow{
+    font-size:.72rem; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--accent); font-weight:600; margin-bottom:.5rem;
+  }
+  h1{font-size:1.65rem; font-weight:700; letter-spacing:-.01em}
+  .sub{color:var(--muted); margin-top:.35rem; max-width:60ch}
+  .updated{
+    flex-shrink:0; text-align:right; background:var(--card); border:1px solid var(--line);
+    border-radius:10px; padding:.55rem .8rem; line-height:1.3;
+  }
+  .updated .lbl{font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  .updated .val{font-size:.9rem; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ververs{display:inline-block; margin-top:8px; padding:6px 12px; border-radius:999px; background:#fff; color:var(--accent); font-size:.8rem; font-weight:700; text-decoration:none; white-space:nowrap}
+  .ververs:hover{opacity:.9}
+  button.ververs{border:0; cursor:pointer; font-family:inherit}
+  button.ververs:disabled{opacity:.7; cursor:wait}
+  .ververs-status{font-size:.72rem; margin-top:6px; max-width:220px; margin-left:auto; color:rgba(255,255,255,.92)}
+  @media (max-width:640px){.ververs-status{margin-left:0}}
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.75rem; margin:1.5rem 0 1.25rem}
+  .tile{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem}
+  .tile b{display:block; font-size:1.45rem; font-weight:700; font-variant-numeric:tabular-nums lining-nums}
+  .tile span{font-size:.78rem; color:var(--muted)}
+  .controls{display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:1.25rem; align-items:center}
+  select,input[type=search]{
+    font:inherit; font-size:.88rem; padding:.45rem .7rem; border:1px solid var(--line);
+    border-radius:8px; background:var(--card); color:var(--ink);
+  }
+  input[type=search]{flex:1; min-width:170px}
+  .count{font-size:.82rem; color:var(--muted); margin-left:auto}
+  .actions{display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:0 0 1.25rem}
+  .btn{
+    display:inline-flex; align-items:center; gap:.4rem; font:inherit; font-size:.88rem; font-weight:600;
+    padding:.55rem .95rem; border-radius:8px; text-decoration:none; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-primary{background:var(--accent); color:#fff}
+  .btn-primary:hover{background:var(--fries-dk)}
+  .btn-ghost{background:var(--card); color:var(--ink); border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent)}
+  .actions .hint{font-size:.78rem; color:var(--muted)}
+  .actions{position:relative}
+  .mega{position:static}
+  .mega summary{list-style:none; cursor:pointer; user-select:none}
+  .mega summary::-webkit-details-marker{display:none}
+  .mega .pijl{display:inline-block; transition:transform .15s}
+  .mega[open] .pijl{transform:rotate(180deg)}
+  .mega-paneel{position:absolute; z-index:20; left:0; right:0; top:calc(100% + .5rem);
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.25rem;
+    box-shadow:0 14px 40px rgba(58,32,39,.16); display:grid; grid-template-columns:1fr 1fr 1.5fr; gap:1.25rem 1.75rem}
+  .mega-paneel h3{font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 .5rem; padding-bottom:.4rem; border-bottom:1px solid var(--line)}
+  .mega-paneel h4{font-size:.78rem; color:var(--muted); font-weight:600; margin:.7rem 0 .2rem}
+  .mega-paneel ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.15rem .9rem}
+  .mega-paneel section:not(:last-child) ul{display:block}
+  .mega-paneel li{font-size:.88rem; line-height:1.9}
+  .mega-paneel a{color:var(--ink); text-decoration:none; border-bottom:1px solid transparent}
+  .mega-paneel a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+  @media (max-width:760px){ .mega{width:100%} .mega-paneel{position:static; width:auto; grid-template-columns:1fr; margin-top:.5rem; box-shadow:none} }
+  h2.sectie{font-size:1.15rem; font-weight:700; margin:1.6rem 0 .8rem; letter-spacing:-.01em}
+  h2.sectie .sectie-sub{font-size:.78rem; font-weight:500; color:var(--muted); letter-spacing:0; margin-left:.4rem}
+  .leeg{color:var(--muted); font-size:.85rem; background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:.9rem 1.15rem}
+  .list{display:flex; flex-direction:column; gap:.9rem}
+  .huis{
+    background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden;
+  }
+  .foto{display:block; width:100%; height:190px; object-fit:cover; background:#fbe9e4}
+  .huis.nofoto .foto{display:none}
+  .row{padding:1rem 1.15rem; display:grid; grid-template-columns:3.2rem minmax(0,1fr) minmax(10.5rem,auto); gap:1rem; align-items:center}
+  .scorebox{
+    width:3.2rem; height:3.2rem; border-radius:10px; background:var(--accent-soft);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .scorebox b{font-size:1.15rem; color:var(--accent); font-variant-numeric:tabular-nums}
+  .scorebox span{font-size:.55rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+  .huis h2{font-size:1.02rem; font-weight:600}
+  .huis h2 a{color:inherit; text-decoration:none}
+  .huis h2 a:hover{color:var(--accent); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px}
+  .plaats{color:var(--muted); font-size:.85rem}
+  .specs{display:flex; flex-wrap:wrap; gap:.35rem .9rem; margin-top:.45rem; font-size:.82rem}
+  .specs span{white-space:nowrap; font-variant-numeric:tabular-nums}
+  .extra{font-size:.78rem; color:var(--muted); margin-top:.3rem; display:flex; flex-wrap:wrap; gap:.2rem .9rem}
+  .extra b{color:var(--ink); font-weight:600}
+  .specs .dim{color:var(--muted); white-space:normal}
+  .row > div{min-width:0}
+  .huis h2, .plaats, .specs, .extra, .bron{overflow-wrap:anywhere}
+  .prijs{text-align:right}
+  .prijs b{font-size:1.05rem; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .prijs .kk{display:block; font-size:.72rem; color:var(--muted)}
+  .badges{display:flex; gap:.35rem; justify-content:flex-end; margin-top:.4rem; flex-wrap:wrap}
+  .badge{font-size:.66rem; letter-spacing:.07em; text-transform:uppercase; font-weight:600;
+    padding:.15rem .45rem; border-radius:99px}
+  .b-new{background:#fde3ea; color:var(--new)}
+  .b-trein{background:#fff1d6; color:#9a6512}
+  .b-plaats{background:#fbe1f0; color:#a0306a}
+  .b-label{background:#fdeee6; color:#9a4a2a}
+  .b-tuin{background:#fbf3e2; color:var(--gold)}
+  .b-eA{background:#dff0e2; color:#1c6b3a}
+  .b-eB{background:#e7f0d8; color:#4a7020}
+  .b-eC{background:#f7f0d2; color:#7d6a12}
+  .b-eD{background:#fbe8cd; color:#8f5a14}
+  .b-eE{background:#fadfc9; color:#9c4a10}
+  .b-eFG{background:#f8d9d2; color:#a03421}
+  .badge[title]{cursor:help}
+  .bron{font-size:.72rem; color:#a08488; margin-top:.1rem}
+  .uitleg{margin-top:1.5rem; background:var(--card); border:1px solid var(--line); border-radius:12px}
+  .uitleg summary{padding:.85rem 1.15rem; cursor:pointer; font-weight:600; font-size:.9rem; list-style:none}
+  .uitleg summary::before{content:"\2139\FE0E"; margin-right:.5rem; color:var(--accent)}
+  .uitleg[open] summary{border-bottom:1px solid var(--line)}
+  .uitleg .body{padding:1rem 1.15rem; font-size:.85rem; color:var(--ink)}
+  .uitleg .body p{margin-bottom:.6rem; max-width:70ch}
+  .uitleg .body p:last-child{margin-bottom:0}
+  .uitleg .body .badge{margin-right:.3rem}
+  footer{margin-top:2rem; font-size:.78rem; color:var(--muted); max-width:70ch}
+  footer p+p{margin-top:.5rem}
+  @media (max-width:640px){
+    .row{grid-template-columns:2.7rem minmax(0,1fr)}
+    .extra span{white-space:normal}
+    .prijs{grid-column:2; text-align:left}
+    .badges{justify-content:flex-start}
+    .updated{text-align:left}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kop">
+    <svg class="hart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#fff"/></svg>
+    <div>
+      <div class="eyebrow">Huurhuis zoeken &middot; vanaf januari 2027</div>
+      <h1>Huurhuis-tracker &mdash; West-Brabant</h1>
+      <p class="sub"><strong>Plaatsen:</strong> Roosendaal, Etten-Leur, Breda, Oudenbosch en Zevenbergen. <strong>Eisen:</strong> huis of appartement, minimaal 3&nbsp;slaapkamers, kale huur tot &euro;&nbsp;1.750 per maand, geen tijdelijke huur korter dan 1 jaar, geen antikraak.</p>
+    </div>
+    </div>
+    <div class="updated">
+      <div class="lbl">Laatst bijgewerkt</div>
+      <div class="val" id="updated-val">18-12-2026 16:44</div>
+      <button type="button" class="ververs" id="ververs">&#x21bb; Aanbod verversen</button>
+      <div class="ververs-status" id="ververs-status" aria-live="polite"></div>
+      <div class="ververs-status" id="scan-status" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <div class="tiles">
+    <div class="tile"><b id="t-nt">1</b><span>aangeboden huizen</span></div>
+    <div class="tile"><b id="t-new">0</b><span>nieuw bij laatste scan</span></div>
+    <div class="tile"><b id="t-top">&ndash;</b><span>hoogste score</span></div>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen" target="_blank" rel="noopener">Klik voor Wonen &rarr;</a>
+    <a class="btn btn-primary" href="https://www.funda.nl/zoeken/huur?selected_area=%5B%22breda%22%2C%22etten-leur%22%2C%22roosendaal%22%2C%22oudenbosch%22%2C%22zevenbergen%22%5D&amp;price=%220-1750%22&amp;bedrooms=%223-%22&amp;sort=%22date_down%22" target="_blank" rel="noopener">Funda huur &rarr;</a>
+    <details class="mega">
+      <summary class="btn btn-ghost">Alle verhuursites <span class="pijl" aria-hidden="true">&#9662;</span></summary>
+      <div class="mega-paneel">
+        <section><h3>Verzamelsites</h3>
+          <ul><li><a href="https://www.funda.nl/zoeken/huur?selected_area=%5B%22breda%22%2C%22etten-leur%22%2C%22roosendaal%22%2C%22oudenbosch%22%2C%22zevenbergen%22%5D&amp;price=%220-1750%22&amp;bedrooms=%223-%22&amp;sort=%22date_down%22" target="_blank" rel="noopener">Funda huur</a></li><li><a href="https://www.pararius.nl/huurwoningen/etten-leur/0-1750/3-aantalkamers" target="_blank" rel="noopener">Pararius</a></li><li><a href="https://www.huurwoningen.nl/in/etten-leur/?price=0-1750&amp;bedrooms=3&amp;radius=25&amp;filters%5Boffer_type%5D%5B0%5D=homeswap&amp;filters%5Boffer_type%5D%5B1%5D=anti_squat" target="_blank" rel="noopener">Huurwoningen.nl</a></li><li><a href="https://www.marktplaats.nl/l/huizen-en-kamers/huizen-te-huur/#f:25,26|PriceCentsTo:175000|sortBy:SORT_INDEX|sortOrder:DECREASING|postcode:4871|distanceMeters:20000" target="_blank" rel="noopener">Marktplaats</a></li></ul>
+          <h4>Stekkies per plaats</h4>
+          <ul><li><a href="https://www.stekkies.com/nl/huren/vrije-sector-woningen/breda/?rooms=4&amp;page=1&amp;sharing=0&amp;price_to=1750" target="_blank" rel="noopener">Breda</a></li><li><a href="https://www.stekkies.com/nl/huren/vrije-sector-woningen/roosendaal/?rooms=4&amp;page=1&amp;sharing=0&amp;price_to=1750" target="_blank" rel="noopener">Roosendaal</a></li><li><a href="https://www.stekkies.com/nl/huren/vrije-sector-woningen/etten-leur/?rooms=4&amp;page=1&amp;sharing=0&amp;price_to=1750" target="_blank" rel="noopener">Etten-Leur</a></li><li><a href="https://www.stekkies.com/nl/huren/vrije-sector-woningen/oudenbosch/?rooms=4&amp;page=1&amp;sharing=0&amp;price_to=1750" target="_blank" rel="noopener">Oudenbosch</a></li><li><a href="https://www.stekkies.com/nl/huren/vrije-sector-woningen/zevenbergen/?rooms=4&amp;page=1&amp;sharing=0&amp;price_to=1750" target="_blank" rel="noopener">Zevenbergen</a></li></ul>
+        </section>
+        <section><h3>Corporaties en verhuurders</h3>
+          <ul><li><a href="https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen" target="_blank" rel="noopener">Klik voor Wonen</a></li><li><a href="https://www.wonenbreburg.nl/ik-zoek/huurwoning/vrije-sector-huurwoning/" target="_blank" rel="noopener">WonenBreburg vrije sector</a></li><li><a href="https://www.vesteda.com/nl/woning-zoeken?placeType=1&amp;sortType=0&amp;radius=20&amp;s=Etten-Leur,+Nederland&amp;sc=woning&amp;latitude=51.5706&amp;longitude=4.6356&amp;filters=0,6883&amp;priceFrom=500&amp;priceTo=1750" target="_blank" rel="noopener">Vesteda</a></li><li><a href="https://ikwilhuren.nu/aanbod/" target="_blank" rel="noopener">MVGM (ikwilhuren)</a></li><li><a href="https://www.pcwhousing.nl/nl/huurwoningen/" target="_blank" rel="noopener">PCW Housing</a></li></ul>
+        </section>
+        <section><h3>Makelaars</h3>
+          <h4>Breda</h4>
+          <ul><li><a href="https://vbtverhuurmakelaars.nl/huurwoningen-breda" target="_blank" rel="noopener">vb&amp;t</a></li><li><a href="https://www.rotsvast.nl/" target="_blank" rel="noopener">Rotsvast</a></li><li><a href="https://interhouse.nl/" target="_blank" rel="noopener">Interhouse</a></li><li><a href="https://www.househunting.nl/" target="_blank" rel="noopener">HouseHunting</a></li><li><a href="https://findahouse.nl/woningaanbod" target="_blank" rel="noopener">Find a House</a></li><li><a href="https://www.zekerwonengroep.nl/aanbod/huur/huurprijs-%3C1750/plaats-regio-breda+breda/kamers-3/" target="_blank" rel="noopener">Zeker Wonen</a></li><li><a href="https://www.123wonen.nl/huurwoningen/in/breda" target="_blank" rel="noopener">123Wonen</a></li></ul>
+          <h4>Roosendaal</h4>
+          <ul><li><a href="https://www.cswonen.nl/objecten/" target="_blank" rel="noopener">CS Wonen</a></li><li><a href="https://www.heijblommakelaardij.nl/" target="_blank" rel="noopener">Heijblom</a></li><li><a href="https://www.123wonen.nl/huurwoningen/in/roosendaal" target="_blank" rel="noopener">123Wonen</a></li></ul>
+          <h4>Etten-Leur</h4>
+          <ul><li><a href="https://tomesenmakelaardij.nl/aanbod/?soort=alle&amp;status=tehuur&amp;adres=&amp;kamers=3" target="_blank" rel="noopener">Agnes Tomesen</a></li><li><a href="https://www.123wonen.nl/huurwoningen/in/etten-leur" target="_blank" rel="noopener">123Wonen</a></li></ul>
+          <h4>Oudenbosch</h4>
+          <ul><li><a href="https://www.vanmeermakelaars.nl/aanbod/woningaanbod/-1750/huur/3+kamers/" target="_blank" rel="noopener">Van Meer</a></li><li><a href="https://www.123wonen.nl/huurwoningen/in/oudenbosch" target="_blank" rel="noopener">123Wonen</a></li></ul>
+          <h4>Zevenbergen</h4>
+          <ul><li><a href="https://meiboom.nl/4-ce4a/aanbod-zoeken" target="_blank" rel="noopener">Meiboom</a></li><li><a href="https://www.bonmakelaardij.nl/aanbod/woningaanbod/huur/" target="_blank" rel="noopener">Bon / Sweere</a></li><li><a href="https://www.123wonen.nl/huurwoningen/in/zevenbergen" target="_blank" rel="noopener">123Wonen</a></li></ul>
+        </section>
+      </div>
+    </details>
+    <a class="btn btn-ghost" href="huurvoorwaarden.html">Huurvoorwaarden</a>
+    <span class="hint">De tracker zoekt elk uur automatisch (07:43&ndash;23:43); deze links tonen het aanbod van dit moment.</span>
+  </div>
+
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Zoek op adres, straat of plaats&hellip;">
+    <select id="f-sort">
+      <option value="score">Sorteer: score</option>
+      <option value="prijs">Huur (laag &rarr; hoog)</option>
+      <option value="deadline">Reageren v&oacute;&oacute;r (eerst)</option>
+      <option value="nieuw">Nieuwste eerst</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <h2 class="sectie">Aangeboden huizen <span class="sectie-sub">min. 3 slaapkamers &middot; tot &euro; 1.750 p/mnd</span></h2>
+  <div class="list" id="list"></div>
+
+  <details class="uitleg">
+    <summary>Wat betekenen de score en de labels?</summary>
+    <div class="body">
+      <p><strong>Score (0&ndash;100):</strong> hoe goed de woning bij je wensen past. Iedere woning start op 35 punten. Erbij komt: lagere huur (tot +15), meer dan 3 slaapkamers (+5 of +8), woonoppervlak (+1 tot +10), energielabel (A +8, B +6, C +4, D +2), tuin of balkon (+4) en beschikbaar tussen half december en eind februari (+5). Woningen van Klik voor Wonen krijgen &minus;15, omdat die meestal per direct beschikbaar zijn.</p>
+      <p><strong>Tijdelijke huur</strong> (contract van minimaal 1 jaar) staat onderaan de lijst. Korter dan 1 jaar, antikraak en ad-hoc-verhuur worden niet getoond.</p>
+      <p><span class="badge b-new">Nieuw</span> vandaag voor het eerst gevonden &middot; <span class="badge b-plaats">Klik voor Wonen</span> sociale huur via een corporatie: inschrijving en inkomensgrens gelden, vaak per direct beschikbaar &middot; <span class="badge b-label">Sociale huur</span> via een andere corporatie.</p>
+      <p><strong>Reageren v&oacute;&oacute;r:</strong> bij Klik voor Wonen en corporaties kun je maar een paar dagen reageren. Kijk daarom elke dag even.</p>
+    </div>
+  </details>
+
+  <footer>
+    <p><strong>Bronnen:</strong> Klik voor Wonen (corporaties in West-Brabant, o.a. Alwel, WonenBreburg, Woonkwartier), Funda, Pararius, Huurwoningen.nl, Vesteda, Stekkies en Marktplaats. Foto&rsquo;s komen rechtstreeks van de bron.</p>
+  </footer>
+</div>
+
+<script>
+let DATA = [{"id": "donkenweg-roosendaal-04103947", "adres": "Donkenweg (hoekwoning)", "plaats": "Roosendaal", "prijs": 1395, "sk": 3, "woon": 130, "soort": "eengezinswoning", "label": "B", "bouwjaar": "1971", "url": "https://www.cswonen.nl/objecten/eengezinswoning/donkenweg-roosendaal-04103947/", "foto": "https://www.cswonen.nl/app/uploads/pararius/2fb135ae-1-586x440.jpg", "bronnen": ["CS Wonen"], "beschikbaar": "1 januari 2027", "deadline": "", "deadlineIso": "", "service": 0, "inkomen": "", "sociaal": false, "note": "hoekwoning, gestoffeerd/deels gemeubileerd; 3 slaapkamers + zolderkamer; borg € 1.395; gecontroleerd bij CS Wonen op 09-12", "pin": false, "bijna": false, "tijdelijk": false, "tijdelijkMnd": 0, "kvw": false, "score": 65, "gecontroleerd": "2026-12-18", "firstSeen": "2026-12-08", "status": "actueel", "aangeboden": "2026-12-08"}];
+const nf = new Intl.NumberFormat("nl-NL");
+const el = id => document.getElementById(id);
+const isNew = x => x.status === "nieuw";
+function tiles(){
+  el("t-nt").textContent = DATA.length;
+  el("t-new").textContent = DATA.filter(isNew).length;
+  el("t-top").textContent = DATA.length ? Math.max(...DATA.map(x=>x.score)) : "–";
+}
+tiles();
+function labelBadge(l){
+  if(!l || l==="–") return "";
+  const cls = l.startsWith("A") ? "b-eA" : l==="B" ? "b-eB" : l==="C" ? "b-eC" : l==="D" ? "b-eD" : l==="E" ? "b-eE" : "b-eFG";
+  return `<span class="badge ${cls}" title="Energielabel ${l}">Energielabel ${l}</span>`;
+}
+function dagenGeleden(iso){
+  const d = Math.round((new Date(new Date().toISOString().slice(0,10)) - new Date(iso)) / 86400000);
+  return d <= 0 ? "vandaag" : d === 1 ? "gisteren" : d + " dagen";
+}
+function aangebodenTxt(x){
+  const iso = x.aangeboden || x.firstSeen; if(!iso) return "";
+  const nl = iso.split("-").reverse().join("-"), dg = dagenGeleden(iso);
+  const duur = dg === "vandaag" || dg === "gisteren" ? dg : dg + " geleden";
+  return x.aangeboden ? `<span title="Datum waarop de aanbieder de woning online zette">Aangeboden sinds: <b>${nl}</b> (${duur})</span>`
+    : `<span title="De aanbieder vermeldt geen datum; dit is de dag waarop wij hem voor het eerst vonden">Aangeboden sinds: <b>uiterlijk ${nl}</b> (${duur})</span>`;
+}
+function card(x){
+  const foto = x.foto ? `<img class="foto" src="${x.foto}" loading="lazy" alt="Foto ${x.adres}" referrerpolicy="no-referrer" onerror="this.closest('.huis').classList.add('nofoto')">` : "";
+  const extra = [
+    `<span>Te huur per: <b>${x.beschikbaar || "nog onbekend"}</b></span>`,
+    x.deadline ? `<span>Reageren v&oacute;&oacute;r: <b>${x.deadline}</b></span>` : "",
+    x.service ? `<span>Servicekosten: <b>&euro;&nbsp;${nf.format(x.service)}</b></span>` : "",
+    aangebodenTxt(x),
+    x.gecontroleerd ? `<span>Gecontroleerd bij aanbieder: <b>${x.gecontroleerd.split("-").reverse().join("-")}</b></span>` : "",
+  ].join("");
+  return `<article class="huis${x.foto ? '' : ' nofoto'}">
+    ${foto}
+    <div class="row">
+      <div class="scorebox" title="Matchscore 0–100 — zie de uitleg onderaan"><b>${x.score}</b><span>score</span></div>
+      <div>
+        <h2><a href="${x.url}" target="_blank" rel="noopener">${x.plaats} &ndash; ${x.adres}</a></h2>
+        <div class="plaats">${x.soort}${x.bouwjaar ? " &middot; bouwjaar " + x.bouwjaar : ""}</div>
+        ${x.bronnen.length ? `<div class="bron">Bron: ${x.bronnen.join(" &middot; ")}</div>` : ""}
+        <div class="specs">
+          ${x.woon ? `<span>${x.woon}&nbsp;m&sup2; wonen</span>` : ""}
+          <span>${x.sk}&nbsp;slaapkamers</span>
+          <span class="dim">${x.note}</span>
+        </div>
+        ${extra ? `<div class="extra">${extra}</div>` : ""}
+      </div>
+      <div class="prijs">
+        <b>&euro;&nbsp;${nf.format(x.prijs)}</b><span class="kk">huur per maand</span>
+        <div class="badges">
+          ${isNew(x) ? '<span class="badge b-new">Nieuw</span>' : ""}
+          ${x.pin ? '<span class="badge b-new">Favoriet</span>' : ""}
+          ${x.kvw ? '<span class="badge b-plaats">Klik voor Wonen</span>' : ""}
+          ${x.sociaal && !x.kvw ? '<span class="badge b-label">Sociale huur</span>' : ""}
+          ${x.tijdelijk ? `<span class="badge b-tuin">Tijdelijk${x.tijdelijkMnd ? " " + x.tijdelijkMnd + " mnd" : ""}</span>` : ""}
+          ${labelBadge(x.label)}
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+function render(){
+  const q = el("q").value.toLowerCase(), sort = el("f-sort").value;
+  let rows = DATA.filter(x => !q || (x.adres+" "+x.plaats).toLowerCase().includes(q));
+  rows.sort((a,b)=> (b.pin?1:0)-(a.pin?1:0) || (a.tijdelijk?1:0)-(b.tijdelijk?1:0) ||
+    (sort==="prijs" ? a.prijs-b.prijs :
+     sort==="deadline" ? ((a.deadlineIso||"9999").localeCompare(b.deadlineIso||"9999")) :
+     sort==="nieuw" ? (b.firstSeen.localeCompare(a.firstSeen) || b.score-a.score) : b.score-a.score));
+  el("count").textContent = rows.length + " van " + DATA.length;
+  el("list").innerHTML = rows.length ? rows.map(card).join("")
+    : '<div class="leeg">Nog geen huurwoningen gevonden' + (q ? " (met dit zoekfilter)" : "") + '.</div>';
+}
+["q","f-sort"].forEach(id => el(id).addEventListener("input", render));
+render();
+
+// Knop "Aanbod verversen": haalt Klik voor Wonen live op in de browser van de bezoeker.
+// Geen account of sleutel nodig. Andere bronnen ververst de automatische scan (ochtend en avond).
+const KVW_API = "https://klikvoorwonen-aanbodapi.zig365.nl/api/v1/actueel-aanbod?limit=200&locale=nl_NL&page=";
+const PLAATSEN = ["Roosendaal","Etten-Leur","Breda","Oudenbosch","Zevenbergen"];
+const MND = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+const escH = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function ams(iso){ if(!iso) return null; const d = new Date(iso); if(isNaN(d)) return null;
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d).map(x=>[x.type,x.value]));
+  return {iso:`${p.year}-${p.month}-${p.day}`, txt:`${+p.day} ${MND[+p.month-1]} ${p.year}`, tijd:`${p.hour}:${p.minute}`}; }
+function labelPts(l){ if(!l||l==="–") return 4; if(l.startsWith("A")) return 8; return ({B:6,C:4,D:2,E:1})[l]||0; }
+function scoreOf(w){ let s = 35 - 15;
+  s += Math.max(0, Math.min(15, Math.round((1750 - w.prijs)/1000*15)));
+  s += w.sk<=3 ? 0 : w.sk===4 ? 5 : 8;
+  s += w.woon>=120 ? 10 : w.woon>=100 ? 7 : w.woon>=85 ? 4 : 1;
+  s += labelPts(w.label); s += w.buiten ? 4 : 0;
+  if(w.bIso >= "2026-12-15" && w.bIso <= "2027-02-28") s += 5;
+  return Math.max(0, Math.min(100, s)); }
+function isSenior(x){ if((x.minimumAge||0) >= 50) return true;
+  const t = [(x.dwellingType||{}).localizedName, ...(x.doelgroepen||[]).flatMap(g=>[g.code,g.localizedNaam])].join(" ").toLowerCase();
+  return ["senior","ouderen","55+","65+","50+","60+"].some(k => t.includes(k)); }
+function kvwItem(x, oud){
+  const av = ams(x.availableFromDate), cl = ams(x.closingDate);
+  const note = ["via " + ((x.corporation||{}).name || "corporatie")];
+  if(x.minimumHouseholdSize) note.push("huishouden van minimaal " + x.minimumHouseholdSize + " personen");
+  if((x.model||{}).code === "lotingmodel") note.push("loting");
+  note.push("inschrijving bij Klik voor Wonen nodig");
+  const w = { id:x.urlKey, adres:escH([x.street, x.houseNumber, x.houseNumberAddition].filter(Boolean).join(" ")),
+    plaats:escH(x.city.name), prijs:Math.round(x.netRent), sk:x.sleepingRoom.amountOfRooms, woon:Math.round(x.areaDwelling||0),
+    soort:escH(((x.dwellingType||{}).localizedName||"woning").toLowerCase()),
+    label:escH(((x.energyLabel||{}).localizedNaam||"").replace("Energielabel ","")) || "–", bouwjaar:escH(x.constructionYear||""),
+    url:"https://www.klikvoorwonen.nl/aanbod/nu-te-huur/huurwoningen/details/" + encodeURIComponent(x.urlKey),
+    foto:(x.pictures&&x.pictures[0]) ? "https://www.klikvoorwonen.nl" + escH(x.pictures[0].uri) : "",
+    bronnen:["Klik voor Wonen"], beschikbaar: av ? av.txt : escH(x.availableFrom||""), bIso: av ? av.iso : "",
+    deadline: cl ? `${cl.txt}, ${cl.tijd}` : "", deadlineIso: cl ? cl.iso : "", service:Math.round(x.serviceCosts||0),
+    inkomen:"inkomensgrens geldt (hangt af van huishouden)", sociaal:true, note:escH(note.join("; ")),
+    buiten: x.tuin===1 ? "tuin" : x.balcony===1 ? "balkon" : "",
+    gecontroleerd: new Date().toISOString().slice(0,10), pin: oud ? oud.pin : false, bijna:false, tijdelijk:false, tijdelijkMnd:0, kvw:true,
+    firstSeen: oud ? oud.firstSeen : new Date().toISOString().slice(0,10), status: oud ? oud.status : "nieuw",
+    aangeboden: x.publicationDate ? ams(x.publicationDate).iso : (oud ? oud.aangeboden : "") };
+  w.score = scoreOf(w); return w; }
+async function verversen(){
+  const knop = el("ververs"), st = el("ververs-status");
+  knop.disabled = true; st.textContent = "Bezig met ophalen bij Klik voor Wonen…";
+  try{
+    let rows = [], page = 0, count = 1;
+    do { const r = await fetch(KVW_API + page, {headers:{Accept:"application/json"}});
+         if(!r.ok) throw new Error("status " + r.status);
+         const d = await r.json(); rows = rows.concat(d.data || []); count = (d._metadata||{}).page_count || 1; page++;
+    } while(page < count && page < 10);
+    if(!rows.length) throw new Error("leeg antwoord");
+    const oud = Object.fromEntries(DATA.filter(x=>x.kvw).map(x=>[x.id, x]));
+    const live = rows.filter(x => x.rentBuy==="Huur" && (x.model||{}).code!=="woningruil"
+      && ((x.sleepingRoom||{}).amountOfRooms||0) >= 3 && (x.netRent||99999) <= 1750
+      && (x.dwellingType||{}).categorie==="woning" && PLAATSEN.includes((x.city||{}).name) && !isSenior(x) && x.urlKey);
+    const nieuw = live.filter(x => !oud[x.urlKey]).length;
+    const weg = Object.keys(oud).filter(id => !live.some(x => x.urlKey===id)).length;
+    DATA = DATA.filter(x => !x.kvw).concat(live.map(x => kvwItem(x, oud[x.urlKey])));
+    tiles(); render();
+    const nu = ams(new Date().toISOString());
+    el("updated-val").textContent = nu.iso.split("-").reverse().join("-") + " " + nu.tijd;
+    st.textContent = `Klik voor Wonen ververst: ${nieuw} nieuw, ${weg} weg.` + (SCAN_URL ? "" : " Andere sites worden ’s ochtends en ’s avonds automatisch gecontroleerd.");
+  }catch(e){
+    st.textContent = "Verversen lukte nu niet (" + e.message + "). Probeer het over een paar minuten opnieuw.";
+  }finally{ knop.disabled = false; }
+}
+// Volledige scan (alle sites) via een kleine tussenserver; de sleutel staat daar, niet in deze pagina.
+const SCAN_URL = "https://europe-west1-fereale-4e.cloudfunctions.net/huurscan";
+const hhmm = ms => new Intl.DateTimeFormat("nl-NL",{timeZone:"Europe/Amsterdam",hour:"2-digit",minute:"2-digit"}).format(new Date(ms));
+let herlaadGepland = false;
+function planHerladen(klaar){ if(herlaadGepland || !klaar) return; const ms = klaar - Date.now() + 60000;
+  if(ms > 0 && ms < 3600000){ herlaadGepland = true; setTimeout(()=>location.reload(), ms); } }
+function toonScan(s){ const st = el("scan-status"); if(!st) return;
+  if(s && s.bezig){ st.textContent = `Volledige scan van alle sites bezig, klaar rond ${hhmm(s.klaarRond)}. De pagina ververst dan vanzelf.`; planHerladen(s.klaarRond); } }
+async function volledigeScan(){
+  if(!SCAN_URL) return;
+  const st = el("scan-status");
+  try{
+    const r = await fetch(SCAN_URL, {method:"POST"}); const d = await r.json();
+    if(d.ok){ st.textContent = `Volledige scan van alle sites gestart, klaar rond ${hhmm(d.klaarRond)}. De pagina ververst dan vanzelf.`; planHerladen(d.klaarRond); }
+    else if(d.reden === "cooldown" || d.reden === "dagmax"){
+      st.textContent = d.bezig ? `Er loopt al een volledige scan, klaar rond ${hhmm(d.klaarRond)}.`
+        : (d.reden === "dagmax" ? "Vandaag zijn alle sites al vaak gescand; morgen kan het weer." : `Alle sites zijn net gescand (${hhmm(d.last)}). Een nieuwe volledige scan kan vanaf ${hhmm(d.volgendeMogelijk)}.`);
+      if(d.bezig) planHerladen(d.klaarRond);
+    } else st.textContent = "De volledige scan kon nu niet starten. Probeer het later opnieuw.";
+  }catch(e){ st.textContent = "De volledige scan kon nu niet starten. Probeer het later opnieuw."; }
+}
+if(SCAN_URL){ fetch(SCAN_URL).then(r=>r.json()).then(toonScan).catch(()=>{}); }
+el("ververs").addEventListener("click", ()=>{ verversen(); volledigeScan(); });
+</script>
+</body>
+</html>
